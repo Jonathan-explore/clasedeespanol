@@ -231,6 +231,11 @@
       <b>Klassekamp</b>
       <span>Som Kahoot: hele klassen gætter den samme person på samme tid. Tavlen viser, hvem der vinder.</span>
     </button>
+    <button class="rol top" hidden onclick="show('s-ak');AKN.start()"><!-- oculto hasta que exista assets/famosos.json -->
+      <div class="ico">🔮</div>
+      <b>Mobilen gætter</b>
+      <span>Tænk på HVEM SOM HELST — en kendt person eller en tegnefilmsfigur. Mobilen spørger på spansk og gætter hvem!</span>
+    </button>
     <button class="rol" onclick="show('s-har')">
       <div class="ico">🤫</div>
       <b>Jeg har personen</b>
@@ -280,6 +285,15 @@
     <div class="board" id="outboard"></div>
   </div>
   <div class="askbar"><button class="btn-main" onclick="openSheet()">❓ Stil et spørgsmål</button></div>
+</div>
+
+<!-- ═════ MOBILEN GÆTTER (tipo Akinator): el alumno piensa, el juego pregunta ═════ -->
+<div class="screen" id="s-ak" hidden>
+  <div class="bar">
+    <button onclick="show('s-start')">← Tilbage</button>
+    <button onclick="AKN.start()">↺ Ny runde</button>
+  </div>
+  <div class="box" id="ak-body" style="text-align:center"></div>
 </div>
 
 <!-- ═════ KLASSEKAMP: el alumno espera ═════ -->
@@ -342,6 +356,7 @@
   </div>
 
   <script src="mini.js"></script>
+  <script src="adivino.js"></script>
 <script>
 /* ── Preguntas. clave: [masculino, femenino, danés, verbo, icono] ──
    Todas son hechos: se ven en la foto o están en la carta (bandera, oficio). */
