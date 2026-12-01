@@ -164,6 +164,8 @@ function responde(box, q, dada){
 
 function renderBloque(b){
   var cuerpo = '';
+  /* htmlAntes: texto que va ARRIBA de las frases (p.ej. una carta de menú) */
+  if(b.htmlAntes) cuerpo += '<div class="bloque-html">'+b.htmlAntes+'</div>';
   if(b.frases) cuerpo += renderFrases(b.frases);
   if(b.chips)  cuerpo += renderChips(b.chips);
   if(b.nums)   cuerpo += renderNums(b.nums);

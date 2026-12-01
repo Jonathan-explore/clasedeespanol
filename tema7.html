@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tema 7 · ¿Qué quieres? Navidad</title>
+  <title>Tema 7 · ¿Qué quieres?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
@@ -40,162 +40,189 @@
   </div>
 
 
-<!-- Tema 7 · Navidad + QUERER. Tres últimas clases (1, 8 y 15 dic).
-     El eje es quiero / quieres / quiere: pedir en una cafetería y la
-     carta a los Reyes Magos. Tarjeta = carta a los Reyes. -->
+<!-- Tema 7 · ¿Qué quieres? (Navidad). A1: un solo verbo, paso a paso.
+     Orden lógico: A qué significa → B quiero + cosa → C preguntar y
+     contestar → D cafetería (usarlo) → E deseos de Navidad (quiere) →
+     carta a los Reyes. Ningún ejercicio usa palabras que no se hayan
+     enseñado antes en la página. -->
 <script>
 window.TEMA = {
 
 num: 7,
 es:  '¿Qué <em>quieres?</em>',
-da:  'Jul på spansk — og verbet querer (at ville)',
-intro: '<b>Quiero</b> er et af de vigtigste ord på spansk: på café, i butikken, til jul. 🎄<br>'+
-       '<b>1</b> julens ord · <b>2</b> quiero, quieres, quiere · '+
-       '<b>3</b> bestil på en julecafé · <b>4</b> skriv et brev til de hellige tre konger.',
+da:  'Hvad vil du have? — jul på spansk',
+intro: 'I dag lærer du <b>ét</b> nyt verbum: <b>querer</b> = at ville have / at ønske sig.<br>'+
+       'Med det kan du bestille på en café 🍫 og sige, hvad du ønsker dig til jul 🎁.<br>'+
+       'Tag det trin for trin: <b>A → B → C → D → E</b>.',
 hoja: '',
 
 bloques: [
 
-  /* ── A · PALABRAS DE NAVIDAD ──────────────────────────── */
-  { letra:'A', es:'Palabras de Navidad', da:'Julens ord',
-    nota:'Tryk på ordet for at høre det. <b>Blå</b> = el, <b>rød</b> = la.',
-    chips:[
-      {es:'la Navidad',         da:'julen',       gen:'fem'},
-      {es:'el árbol',           da:'træet',       gen:'masc'},
-      {es:'la estrella',        da:'stjernen',    gen:'fem'},
-      {es:'el regalo',          da:'gaven',       gen:'masc'},
-      {es:'la nieve',           da:'sneen',       gen:'fem'},
-      {es:'la vela',            da:'lyset',       gen:'fem'},
-      {es:'el reno',            da:'rensdyret',   gen:'masc'},
-      {es:'el muñeco de nieve', da:'snemanden',   gen:'masc'},
-      {es:'la galleta',         da:'småkagen',    gen:'fem'},
-      {es:'el chocolate',       da:'chokoladen',  gen:'masc'},
-      {es:'la familia',         da:'familien',    gen:'fem'},
-      {es:'el gorro',           da:'huen',        gen:'masc'}
+  /* ── A · TRES PALABRAS ────────────────────────────────── */
+  { letra:'A', es:'Tre små ord', da:'quiero · quieres · quiere',
+    nota:'Du skal kun lære <b>tre ord</b> i dag. De betyder næsten det samme — forskellen er <b>hvem</b>.',
+    html:
+      '<div class="tabla-scroll">'+
+      '<table class="v3">'+
+        '<tr><th>Hvem?</th><th>Spansk</th><th>Dansk</th></tr>'+
+        '<tr><td class="v3-quien">yo<small>jeg</small></td><td>quier<b>o</b></td><td>jeg vil have</td></tr>'+
+        '<tr><td class="v3-quien">tú<small>du</small></td><td>quier<b>es</b></td><td>du vil have</td></tr>'+
+        '<tr><td class="v3-quien">él / ella<small>han / hun</small></td><td>quier<b>e</b></td><td>han / hun vil have</td></tr>'+
+      '</table></div>'+
+      '<p style="margin-top:1rem"><b>Kig kun på det sidste bogstav:</b></p>'+
+      '<div class="corte">quier<b>o</b> <i>→</i> <b>-o</b> = jeg</div>'+
+      '<div class="corte">quier<b>es</b> <i>→</i> <b>-es</b> = du</div>'+
+      '<div class="corte">quier<b>e</b> <i>→</i> <b>-e</b> = han / hun</div>'+
+      '<div class="ojo">💡 Det kender du allerede! Det er de samme endelser som <b>comer</b>: '+
+      'com<b>o</b> · com<b>es</b> · com<b>e</b>.</div>',
+    ej:[{
+      titulo:'Hvem er det?',
+      nota:'Se på slutningen af ordet.',
+      tipo:'elige',
+      ops:['jeg','du','han / hun'],
+      items:[
+        {q:'<b>quiero</b>',  ok:'jeg'},
+        {q:'<b>quieres</b>', ok:'du'},
+        {q:'<b>quiere</b>',  ok:'han / hun'},
+        {q:'<b>quieres</b>', ok:'du'},
+        {q:'<b>quiero</b>',  ok:'jeg'},
+        {q:'<b>quiere</b>',  ok:'han / hun'}
+      ]
+    }] },
+
+  /* ── B · QUIERO + UNA COSA ────────────────────────────── */
+  { letra:'B', es:'Quiero + en ting', da:'Jeg vil gerne have…',
+    nota:'Opskriften er nem: <b>Quiero</b> + den ting du vil have + <b>por favor</b> (tak). Tryk på 🔊.',
+    htmlAntes:
+      '<div class="formula"><span>QUIERO</span><em>+</em><span class="inf">en ting</span><em>+</em><span>POR FAVOR</span></div>'+
+      '<div class="ojo">💡 <b>un</b> og <b>una</b> betyder begge <b>en / et</b>.<br>'+
+      '<b>un</b> chocolate (el-ord) · <b>una</b> galleta (la-ord)</div>',
+    frases:[
+      ['Quiero un chocolate, por favor.','Jeg vil gerne have en kakao, tak.'],
+      ['Quiero una galleta, por favor.','Jeg vil gerne have en småkage, tak.'],
+      ['Quiero un agua, por favor.','Jeg vil gerne have et glas vand, tak.'],
+      ['Quiero un churro, por favor.','Jeg vil gerne have en churro, tak.'],
+      ['Quiero una tarta, por favor.','Jeg vil gerne have et stykke kage, tak.']
     ],
     ej:[{
       titulo:'Hvad betyder det?',
       tipo:'elige',
       items:[
-        {q:'el regalo',           ops:['gaven','træet','sneen'],          ok:'gaven'},
-        {q:'la estrella',         ops:['stjernen','huen','lyset'],        ok:'stjernen'},
-        {q:'el muñeco de nieve',  ops:['snemanden','rensdyret','nissen'], ok:'snemanden'},
-        {q:'la vela',             ops:['lyset','sneen','gaven'],          ok:'lyset'},
-        {q:'la galleta',          ops:['småkagen','chokoladen','huen'],   ok:'småkagen'}
-      ]
-    }] },
-
-  /* ── B · QUERER ───────────────────────────────────────── */
-  { letra:'B', es:'Querer: quiero, quieres, quiere', da:'at ville',
-    nota:'Med <b>querer</b> kan du bede om næsten alt. Lær de tre første — så klarer du dig på enhver café i Spanien.',
-    html:
-      '<div class="tabla-scroll">'+
-      '<table class="v3">'+
-        '<tr><th></th><th>querer<small>at ville</small></th><th>på dansk</th></tr>'+
-        '<tr class="v3-ny"><td class="v3-quien">yo<small>jeg</small></td><td>qu<b>ie</b>r<b>o</b></td><td>jeg vil</td></tr>'+
-        '<tr class="v3-ny"><td class="v3-quien">tú<small>du</small></td><td>qu<b>ie</b>r<b>es</b></td><td>du vil</td></tr>'+
-        '<tr class="v3-ny"><td class="v3-quien">él / ella<small>han / hun</small></td><td>qu<b>ie</b>r<b>e</b></td><td>han / hun vil</td></tr>'+
-        '<tr><td class="v3-quien">nosotros<small>vi</small></td><td>quer<b>emos</b></td><td>vi vil</td></tr>'+
-      '</table></div>'+
-      '<p style="font-size:.85rem;color:var(--text-dim);margin-top:.5rem">e → <b>ie</b> i quiero, quieres, quiere. Men <b>queremos</b> er normal igen.</p>'+
-
-      '<p style="margin-top:1.1rem"><b>To måder at bruge det på:</b></p>'+
-      '<div class="formula"><span>QUIERO</span><em>+</em><span class="inf">una cosa</span></div>'+
-      '<div class="corte">Quiero <b>un chocolate</b>.</div>'+
-      '<div class="corte">¿Quieres <b>una galleta</b>?</div>'+
-      '<div class="formula"><span>QUIERO</span><em>+</em><span class="inf">INFINITIVO</span></div>'+
-      '<div class="corte">Quiero <b>comer</b>.</div>'+
-      '<div class="corte">Ella quiere <b>bailar</b>.</div>'+
-      '<div class="ojo">⭐ Sig altid <b>por favor</b> bagefter: <b>Quiero un chocolate, por favor.</b><br>'+
-      '💡 <b>Yo quiero</b> er rigtigt — men spanierne siger tit bare <b>Quiero…</b> Verbet viser allerede, hvem det er.</div>',
-    ej:[{
-      titulo:'quiero, quieres eller quiere?',
-      nota:'Hvem vil noget? Se på personen.',
-      tipo:'elige',
-      ops:['quiero','quieres','quiere'],
-      items:[
-        {q:'Yo ___ un chocolate.',          ok:'quiero'},
-        {q:'¿Tú ___ una galleta?',          ok:'quieres'},
-        {q:'Ella ___ un regalo.',           ok:'quiere'},
-        {q:'Mi amigo ___ bailar.',          ok:'quiere'},
-        {q:'¿Qué ___ para Navidad? <small>(til din ven)</small>', ok:'quieres'},
-        {q:'___ ir a casa. <small>(jeg)</small>', ok:'quiero'},
-        {q:'Mi madre ___ un café.',         ok:'quiere'},
-        {q:'¿___ jugar? <small>(til din ven)</small>', ok:'quieres'}
+        {q:'Quiero una galleta.',  ops:['Jeg vil have en småkage.','Du vil have en småkage.','Jeg har en småkage.'], ok:'Jeg vil have en småkage.'},
+        {q:'Quiero un chocolate.', ops:['Jeg vil have en kakao.','Hun vil have en kakao.','Jeg vil have vand.'],      ok:'Jeg vil have en kakao.'},
+        {q:'Quiero un agua.',      ops:['Jeg vil have vand.','Jeg vil have kage.','Du vil have vand.'],                ok:'Jeg vil have vand.'}
       ]
     },{
-      titulo:'Skriv det rigtige ord',
+      titulo:'Skriv på spansk',
+      nota:'Skriv det ord der mangler. Du behøver ikke accenter.',
       tipo:'escribe',
       items:[
-        {q:'Jeg vil have en kage. → ___ una galleta.',   ok:'quiero'},
-        {q:'Vil du have chokolade? → ¿___ chocolate?',   ok:'quieres'},
-        {q:'Han vil danse. → Él ___ bailar.',            ok:'quiere'},
-        {q:'Vi vil synge. → ___ cantar.',                ok:'queremos', pista:'nosotros'}
+        {q:'Jeg vil gerne have en kakao. → ___ un chocolate.', ok:'quiero'},
+        {q:'en småkage → ___ galleta',                         ok:'una', pista:'un / una?'},
+        {q:'tak → por ___',                                    ok:'favor'}
       ]
     }] },
 
-  /* ── C · EN LA CAFETERÍA DE NAVIDAD ───────────────────── */
-  { letra:'C', es:'En la cafetería de Navidad', da:'Bestil på en julecafé',
-    nota:'Spil det med din sidemakker: én er tjener ☕, én er kunde. Byt bagefter!',
+  /* ── C · PREGUNTAR Y CONTESTAR ────────────────────────── */
+  { letra:'C', es:'Spørg og svar', da:'¿Quieres…? — Sí / No',
+    nota:'Et spørgsmål er det samme ord — bare med <b>¿ ?</b> og stemmen op til sidst. '+
+         'Til en anden person siger du <b>quieres</b> (du).',
     frases:[
-      ['¡Hola! ¿Qué quieres?','Hej! Hvad vil du have?'],
-      ['Quiero un chocolate caliente, por favor.','Jeg vil gerne have en varm kakao, tak.'],
-      ['¿Quieres algo más?','Vil du have noget mere?'],
-      ['Sí, quiero una galleta.','Ja, jeg vil have en småkage.'],
+      ['¿Quieres un chocolate?','Vil du have en kakao?'],
+      ['Sí, por favor.','Ja tak.'],
       ['No, gracias.','Nej tak.'],
-      ['Mi amigo quiere un zumo de naranja.','Min ven vil have en appelsinjuice.'],
-      ['¿Quieres nata?','Vil du have flødeskum?'],
-      ['¿Cuánto es?','Hvor meget koster det?'],
-      ['Son cinco euros.','Det bliver fem euro.'],
-      ['¡Gracias! ¡Feliz Navidad!','Tak! Glædelig jul!']
+      ['¿Qué quieres?','Hvad vil du have?'],
+      ['Quiero una galleta.','Jeg vil have en småkage.']
     ],
     html:
-      '<p style="margin-top:1rem"><b>🍽️ La carta</b> — vælg fra menuen:</p>'+
+      '<div class="pasos">'+
+        '<div class="paso"><span class="paso-n">1</span><div>Du spørger: <b>¿Quieres</b> un chocolate?</div></div>'+
+        '<div class="paso"><span class="paso-n">2</span><div>Din ven svarer: <b>Sí, por favor.</b> eller <b>No, gracias.</b></div></div>'+
+        '<div class="paso"><span class="paso-n">3</span><div>Byt roller! Nu spørger din ven dig.</div></div>'+
+      '</div>'+
+      '<div class="ojo">⚠️ Du spørger med <b>quieres</b> (du) — men du svarer med <b>quiero</b> (jeg).<br>'+
+      '¿Qué quier<b>es</b>? → Quier<b>o</b> una galleta.</div>',
+    ej:[{
+      titulo:'Hvad svarer du?',
+      tipo:'elige',
+      items:[
+        {q:'¿Quieres un chocolate? — <small>(du siger ja)</small>', ops:['Sí, por favor.','No, gracias.','¿Qué quieres?'], ok:'Sí, por favor.'},
+        {q:'¿Quieres una galleta? — <small>(du siger nej)</small>', ops:['No, gracias.','Sí, por favor.','Quiero.'],        ok:'No, gracias.'},
+        {q:'¿Qué quieres?',                                         ops:['Quiero un agua.','Quieres un agua.','Quiere un agua.'], ok:'Quiero un agua.'},
+        {q:'Du spørger din ven: Vil du have en churro?',            ops:['¿Quieres un churro?','¿Quiero un churro?','¿Quiere un churro?'], ok:'¿Quieres un churro?'}
+      ]
+    }] },
+
+  /* ── D · EN LA CAFETERÍA ──────────────────────────────── */
+  { letra:'D', es:'På julecaféen', da:'En la cafetería',
+    nota:'Nu bruger du det hele! Én er <b>tjener</b> ☕, én er <b>kunde</b> 🙋. Følg samtalen og vælg fra menuen.',
+    htmlAntes:
+      '<p><b>🍽️ La carta</b> — menuen</p>'+
       '<div class="tabla-scroll"><table class="v3">'+
-        '<tr><th>Bebidas<small>drikke</small></th><th>Comida<small>mad</small></th></tr>'+
-        '<tr><td>un chocolate caliente <small>varm kakao · 3 €</small></td><td>una galleta <small>småkage · 1 €</small></td></tr>'+
-        '<tr><td>un zumo de naranja <small>appelsinjuice · 2 €</small></td><td>un churro <small>churro · 2 €</small></td></tr>'+
-        '<tr><td>un agua <small>vand · 1 €</small></td><td>un trozo de tarta <small>et stykke kage · 4 €</small></td></tr>'+
-        '<tr><td>un té <small>te · 2 €</small></td><td>un bocadillo <small>sandwich · 4 €</small></td></tr>'+
-      '</table></div>',
+        '<tr><th>Spansk</th><th>Dansk</th><th>€</th></tr>'+
+        '<tr><td>un chocolate</td><td>en varm kakao</td><td>3</td></tr>'+
+        '<tr><td>un agua</td><td>et glas vand</td><td>1</td></tr>'+
+        '<tr><td>un zumo</td><td>en juice</td><td>2</td></tr>'+
+        '<tr><td>una galleta</td><td>en småkage</td><td>1</td></tr>'+
+        '<tr><td>un churro</td><td>en churro (spansk kage)</td><td>2</td></tr>'+
+        '<tr><td>una tarta</td><td>et stykke kage</td><td>4</td></tr>'+
+      '</table></div>'+
+      '<p style="margin-top:1rem"><b>Samtalen</b> — læs den højt, og skift tingene ud:</p>',
+    frases:[
+      ['☕ ¡Hola! ¿Qué quieres?','Hej! Hvad vil du have?'],
+      ['🙋 Hola. Quiero un chocolate, por favor.','Hej. Jeg vil gerne have en kakao, tak.'],
+      ['☕ ¿Algo más?','Ellers andet?'],
+      ['🙋 Sí, quiero una galleta.','Ja, jeg vil have en småkage.'],
+      ['🙋 ¿Cuánto es?','Hvor meget koster det?'],
+      ['☕ Son cuatro euros.','Det bliver fire euro.'],
+      ['🙋 Gracias. ¡Feliz Navidad!','Tak. Glædelig jul!'],
+      ['☕ ¡Igualmente!','I lige måde!']
+    ],
     ej:[{
       titulo:'Hvad siger du på caféen?',
       tipo:'elige',
       items:[
-        {q:'Jeg vil gerne have en varm kakao, tak.', ops:['Quiero un chocolate caliente, por favor.','Quieres un chocolate caliente, por favor.','Quiere un chocolate caliente, por favor.'], ok:'Quiero un chocolate caliente, por favor.'},
-        {q:'Tjeneren: Hvad vil du have?',            ops:['¿Qué quieres?','¿Qué quiero?','¿Cuánto es?'], ok:'¿Qué quieres?'},
-        {q:'Min ven vil have en churro.',            ops:['Mi amigo quiere un churro.','Mi amigo quiero un churro.','Mi amigo quieres un churro.'], ok:'Mi amigo quiere un churro.'},
-        {q:'Hvor meget koster det?',                 ops:['¿Cuánto es?','¿Qué quieres?','¿Quieres algo más?'], ok:'¿Cuánto es?'},
-        {q:'¿Quieres algo más? — Nej tak.',          ops:['No, gracias.','Sí, quiero.','¡Igualmente!'], ok:'No, gracias.'}
+        {q:'Tjeneren spørger: Hvad vil du have?', ops:['¿Qué quieres?','¿Cuánto es?','¿Algo más?'], ok:'¿Qué quieres?'},
+        {q:'Du vil gerne have en juice.',         ops:['Quiero un zumo, por favor.','Quieres un zumo, por favor.','Quiere un zumo, por favor.'], ok:'Quiero un zumo, por favor.'},
+        {q:'Du vil vide, hvad det koster.',       ops:['¿Cuánto es?','¿Qué quieres?','¡Igualmente!'], ok:'¿Cuánto es?'},
+        {q:'Tjeneren: ¡Feliz Navidad! — du svarer:', ops:['¡Igualmente!','No, gracias.','¿Algo más?'], ok:'¡Igualmente!'}
       ]
     }] },
 
-  /* ── D · ¿QUÉ QUIERES PARA NAVIDAD? ───────────────────── */
-  { letra:'D', es:'¿Qué quieres para Navidad?', da:'Hvad ønsker du dig til jul?',
-    nota:'I Spanien kommer de store gaver den <b>6. januar</b> — fra <b>los Reyes Magos</b> (de hellige tre konger). Børnene skriver et brev til dem: <i>Queridos Reyes Magos, quiero…</i>',
+  /* ── E · ¿QUÉ QUIERES PARA NAVIDAD? ───────────────────── */
+  { letra:'E', es:'Hvad ønsker du dig til jul?', da:'¿Qué quieres para Navidad?',
+    nota:'<b>querer</b> betyder også <b>at ønske sig</b>. 🎁 I Spanien kommer gaverne den <b>6. januar</b> '+
+         'fra <b>los Reyes Magos</b> — de hellige tre konger.',
     frases:[
       ['¿Qué quieres para Navidad?','Hvad ønsker du dig til jul?'],
-      ['Quiero un móvil nuevo.','Jeg ønsker mig en ny mobil.'],
-      ['Quiero unas zapatillas.','Jeg ønsker mig et par sneakers.'],
+      ['Quiero un móvil.','Jeg ønsker mig en mobil.'],
       ['Quiero ropa.','Jeg ønsker mig tøj.'],
       ['Quiero dinero.','Jeg ønsker mig penge.'],
       ['Quiero un videojuego.','Jeg ønsker mig et computerspil.'],
-      ['Quiero dormir mucho. 😴','Jeg vil sove meget.'],
-      ['Mi hermano quiere un perro.','Min bror ønsker sig en hund.'],
-      ['¿Y tú? ¿Qué quieres?','Og du? Hvad ønsker du dig?']
+      ['Quiero un perro.','Jeg ønsker mig en hund.'],
+      ['Emma quiere un perro.','Emma ønsker sig en hund.']
     ],
     html:
-      '<div class="ojo">🎁 <b>Spil i klassen:</b> gå rundt og spørg 3 personer <b>¿Qué quieres para Navidad?</b><br>'+
-      'Bagefter fortæller du læreren: <b>Emma quiere…</b> · <b>Oliver quiere…</b><br>'+
-      '🇪🇸 Og husk: <b>¡Feliz Navidad!</b> · <b>¡Feliz Año Nuevo!</b> · svar: <b>¡Igualmente!</b></div>',
+      '<p style="margin-top:1rem"><b>🎲 Leg i klassen</b></p>'+
+      '<div class="pasos">'+
+        '<div class="paso"><span class="paso-n">1</span><div>Gå rundt og spørg 3 personer: <b>¿Qué quieres para Navidad?</b></div></div>'+
+        '<div class="paso"><span class="paso-n">2</span><div>De svarer: <b>Quiero…</b></div></div>'+
+        '<div class="paso"><span class="paso-n">3</span><div>Fortæl læreren, hvad de vil have: <b>Emma quiere…</b></div></div>'+
+      '</div>'+
+      '<div class="ojo">⚠️ Når du taler <b>om</b> en anden, bliver det <b>quiere</b>:<br>'+
+      'Emma siger: "Quier<b>o</b> un perro." → Du siger: "Emma quier<b>e</b> un perro."</div>',
     ej:[{
       titulo:'Hvem vil hvad?',
+      nota:'Taler du om dig selv (jeg), til en ven (du) eller om en anden (han / hun)?',
       tipo:'elige',
+      ops:['quiero','quieres','quiere'],
       items:[
-        {q:'Freja: "Quiero un perro."  → Freja ___ un perro.', ops:['quiere','quiero','quieres'], ok:'quiere'},
-        {q:'Du spørger Noah: ¿Qué ___ para Navidad?',          ops:['quieres','quiero','quiere'], ok:'quieres'},
-        {q:'Dig selv: ___ unas zapatillas.',                   ops:['Quiero','Quiere','Quieres'], ok:'Quiero'},
-        {q:'Min far ønsker sig en ny telefon.',                ops:['Mi padre quiere un móvil nuevo.','Mi padre quiero un móvil nuevo.','Mi padre quieres un móvil nuevo.'], ok:'Mi padre quiere un móvil nuevo.'}
+        {q:'Yo ___ un móvil.',                          ok:'quiero'},
+        {q:'Oliver ___ un videojuego.',                 ok:'quiere'},
+        {q:'¿Qué ___ para Navidad? <small>(til din ven)</small>', ok:'quieres'},
+        {q:'Emma ___ ropa.',                            ok:'quiere'},
+        {q:'¿Tú ___ dinero?',                           ok:'quieres'},
+        {q:'Yo ___ un perro.',                          ok:'quiero'}
       ]
     }] }
 
@@ -204,62 +231,59 @@ bloques: [
 /* ── MI TARJETA: carta a los Reyes Magos ─────────────────── */
 tarjeta: {
   es:'Mi carta a los Reyes Magos',
-  da:'Mit brev til de hellige tre konger',
-  nota:'Skriv dit ønskebrev — som spanske børn gør! Læs det højt, eller lad læreren læse det, og klassen gætter hvem der har skrevet det. 🤫',
+  da:'Mit ønskebrev',
+  nota:'Spanske børn skriver et ønskebrev til de hellige tre konger. Nu er det din tur! '+
+       'Brug ordene fra <b>E</b>. Tryk på 🔊 for at høre dit brev.',
   lineas:[
     ['Queridos Reyes Magos:', null, ''],
     ['Me llamo ', 'dit navn', '.'],
-    ['Para Navidad quiero ', 'un móvil, ropa, un perro…', '.'],
-    ['También quiero ', 'dormir mucho, viajar a España…', '.'],
-    ['Mi amigo / Mi amiga ', 'navn', ' quiere '],
-    ['', 'hvad vil han/hun have?', '.'],
+    ['Quiero ', 'un móvil, ropa, un perro…', '.'],
+    ['También quiero ', 'en ting mere', '.'],
+    ['Mi amigo / mi amiga quiere ', 'hvad ønsker din ven sig?', '.'],
     ['¡Gracias y feliz Navidad!', null, '']
   ]
 },
 
 /* ── CHECKLIST ───────────────────────────────────────────── */
 checklist: [
-  ['Sé decir quiero, quieres, quiere.','Jeg kan sige jeg vil, du vil, han/hun vil.'],
-  ['Puedo pedir algo en una cafetería.','Jeg kan bestille noget på en café.'],
+  ['Sé qué significan quiero, quieres y quiere.','Jeg ved, hvad quiero, quieres og quiere betyder.'],
+  ['Puedo pedir algo: Quiero…, por favor.','Jeg kan bede om noget: Quiero…, por favor.'],
   ['Puedo preguntar: ¿Qué quieres?','Jeg kan spørge: Hvad vil du have?'],
   ['Puedo decir qué quiero para Navidad.','Jeg kan sige, hvad jeg ønsker mig til jul.'],
-  ['Sé decir ¡Feliz Navidad! y ¡Feliz Año Nuevo!','Jeg kan sige glædelig jul og godt nytår.']
+  ['Sé decir ¡Feliz Navidad! e ¡Igualmente!','Jeg kan sige glædelig jul og i lige måde.']
 ],
 
 /* ── Palabras para escucha, puzle, el/la y LinguaStrike ──── */
 vocab: [
-  {es:'quiero',             da:'jeg vil'},
-  {es:'quieres',            da:'du vil'},
-  {es:'quiere',             da:'han/hun vil'},
-  {es:'queremos',           da:'vi vil'},
-  {es:'la Navidad',         da:'julen',       gen:'fem'},
-  {es:'el árbol',           da:'træet',       gen:'masc'},
-  {es:'la estrella',        da:'stjernen',    gen:'fem'},
-  {es:'el regalo',          da:'gaven',       gen:'masc'},
-  {es:'la nieve',           da:'sneen',       gen:'fem'},
-  {es:'la vela',            da:'lyset',       gen:'fem'},
-  {es:'el reno',            da:'rensdyret',   gen:'masc'},
-  {es:'la galleta',         da:'småkagen',    gen:'fem'},
-  {es:'el chocolate',       da:'chokoladen',  gen:'masc'},
-  {es:'el zumo',            da:'juicen',      gen:'masc'},
-  {es:'la tarta',           da:'kagen',       gen:'fem'},
-  {es:'el móvil',           da:'mobilen',     gen:'masc'},
-  {es:'la ropa',            da:'tøjet',       gen:'fem'}
+  {es:'quiero',        da:'jeg vil have'},
+  {es:'quieres',       da:'du vil have'},
+  {es:'quiere',        da:'han/hun vil have'},
+  {es:'por favor',     da:'tak (når man beder om noget)'},
+  {es:'gracias',       da:'tak'},
+  {es:'el chocolate',  da:'kakaoen',     gen:'masc'},
+  {es:'la galleta',    da:'småkagen',    gen:'fem'},
+  {es:'el agua',       da:'vandet',      gen:'masc'},
+  {es:'el zumo',       da:'juicen',      gen:'masc'},
+  {es:'la tarta',      da:'kagen',       gen:'fem'},
+  {es:'el móvil',      da:'mobilen',     gen:'masc'},
+  {es:'la ropa',       da:'tøjet',       gen:'fem'},
+  {es:'el perro',      da:'hunden',      gen:'masc'},
+  {es:'el dinero',     da:'pengene',     gen:'masc'},
+  {es:'la Navidad',    da:'julen',       gen:'fem'}
 ],
 
 /* ── Frases para el ejercicio de parejas ─────────────────── */
 frases: [
-  {es:'¿Qué quieres?',                     da:'Hvad vil du have?'},
-  {es:'Quiero un chocolate, por favor.',   da:'Jeg vil gerne have en kakao, tak.'},
-  {es:'¿Quieres algo más?',                da:'Vil du have noget mere?'},
-  {es:'No, gracias.',                      da:'Nej tak.'},
-  {es:'Mi amigo quiere un zumo.',          da:'Min ven vil have en juice.'},
-  {es:'¿Cuánto es?',                       da:'Hvor meget koster det?'},
-  {es:'¿Qué quieres para Navidad?',        da:'Hvad ønsker du dig til jul?'},
-  {es:'Quiero un móvil nuevo.',            da:'Jeg ønsker mig en ny mobil.'},
-  {es:'Ella quiere bailar.',               da:'Hun vil danse.'},
-  {es:'¡Feliz Navidad!',                   da:'Glædelig jul!'},
-  {es:'¡Igualmente!',                      da:'I lige måde!'}
+  {es:'¿Qué quieres?',                   da:'Hvad vil du have?'},
+  {es:'Quiero un chocolate, por favor.', da:'Jeg vil gerne have en kakao, tak.'},
+  {es:'¿Quieres una galleta?',           da:'Vil du have en småkage?'},
+  {es:'Sí, por favor.',                  da:'Ja tak.'},
+  {es:'No, gracias.',                    da:'Nej tak.'},
+  {es:'¿Cuánto es?',                     da:'Hvor meget koster det?'},
+  {es:'¿Qué quieres para Navidad?',      da:'Hvad ønsker du dig til jul?'},
+  {es:'Emma quiere un perro.',           da:'Emma ønsker sig en hund.'},
+  {es:'¡Feliz Navidad!',                 da:'Glædelig jul!'},
+  {es:'¡Igualmente!',                    da:'I lige måde!'}
 ]
 
 };
