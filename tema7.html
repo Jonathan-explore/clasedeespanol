@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 7 · ¡Feliz Navidad!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tema.css" />
+</head>
+<body>
+  <canvas id="fluid-bg" aria-hidden="true"></canvas>
+  <div id="noise-overlay" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <div id="app-shell">
+    <section class="view active">
+      <div class="content-view active" id="tema-root"></div>
+    </section>
+    <a class="back-btn" href="index.html"><span class="back-arrow">←</span><span>Temaer</span></a>
+  </div>
+
+  <button id="quick-dict-fab" class="quick-dict-fab" aria-label="Hurtig Ordbog" title="Slå op i ordbog">📖</button>
+  <div id="quick-dict-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-label="Hurtig Ordbog">
+    <div class="modal-glass" style="max-width:400px;width:90%">
+      <button id="qd-close" class="modal-close" aria-label="Luk modal">✕</button>
+      <div class="modal-icon">📖</div>
+      <h2 class="modal-title" style="font-size:1.5rem">Hurtig Ordbog</h2>
+      <div class="input-wrap" style="margin-top:1.5rem">
+        <input type="text" id="qd-input" class="admin-input" placeholder="Søg efter ord..." />
+        <div class="input-glow"></div>
+      </div>
+      <div id="qd-result" class="qd-result">
+        <span style="color:var(--text-dim);font-size:0.9rem">Skriv et ord for at se oversættelsen</span>
+      </div>
+    </div>
+  </div>
+
+
+<!-- Tema 7 · Navidad. Pensado para las tres últimas clases (1, 8 y 15 dic):
+     A-B vocabulario y felicitar · C Navidad en España · D-E palabras bonitas
+     · tarjeta = postal de Navidad para un compañero (amigo invisible). -->
+<script>
+window.TEMA = {
+
+num: 7,
+es:  '¡Feliz <em>Navidad!</em>',
+da:  'Jul på spansk — og søde ord til hinanden',
+intro: 'December er mørk — så vi laver lidt lys med ord. 🎄<br>'+
+       '<b>1</b> julens ord · <b>2</b> sig glædelig jul · <b>3</b> jul i Spanien · '+
+       '<b>4</b> skriv et julekort med søde ord til en fra klassen.',
+hoja: '',
+
+bloques: [
+
+  /* ── A · PALABRAS DE NAVIDAD ──────────────────────────── */
+  { letra:'A', es:'Palabras de Navidad', da:'Julens ord',
+    nota:'Tryk på ordet for at høre det. <b>Blå</b> = el, <b>rød</b> = la.',
+    chips:[
+      {es:'la Navidad',         da:'julen',       gen:'fem'},
+      {es:'el árbol',           da:'træet',       gen:'masc'},
+      {es:'la estrella',        da:'stjernen',    gen:'fem'},
+      {es:'el regalo',          da:'gaven',       gen:'masc'},
+      {es:'la nieve',           da:'sneen',       gen:'fem'},
+      {es:'la vela',            da:'lyset',       gen:'fem'},
+      {es:'el reno',            da:'rensdyret',   gen:'masc'},
+      {es:'el muñeco de nieve', da:'snemanden',   gen:'masc'},
+      {es:'la galleta',         da:'småkagen',    gen:'fem'},
+      {es:'el chocolate',       da:'chokoladen',  gen:'masc'},
+      {es:'la familia',         da:'familien',    gen:'fem'},
+      {es:'el calcetín',        da:'sokken',      gen:'masc'},
+      {es:'la campana',         da:'klokken',     gen:'fem'},
+      {es:'el invierno',        da:'vinteren',    gen:'masc'},
+      {es:'la cena',            da:'aftensmaden', gen:'fem'},
+      {es:'el gorro',           da:'huen',        gen:'masc'}
+    ],
+    ej:[{
+      titulo:'Hvad betyder det?',
+      tipo:'elige',
+      items:[
+        {q:'el regalo',           ops:['gaven','træet','sneen'],          ok:'gaven'},
+        {q:'la estrella',         ops:['stjernen','klokken','lyset'],     ok:'stjernen'},
+        {q:'el muñeco de nieve',  ops:['snemanden','rensdyret','nissen'], ok:'snemanden'},
+        {q:'la vela',             ops:['lyset','sokken','sneen'],         ok:'lyset'},
+        {q:'el árbol',            ops:['træet','gaven','huen'],           ok:'træet'},
+        {q:'la galleta',          ops:['småkagen','chokoladen','aftensmaden'], ok:'småkagen'}
+      ]
+    }] },
+
+  /* ── B · FELICITAR ────────────────────────────────────── */
+  { letra:'B', es:'¡Felicita en español!', da:'Sig glædelig jul',
+    nota:'Det vigtigste i dag. Tryk på 🔊 og sig det højt — gerne til din sidemakker!',
+    frases:[
+      ['¡Feliz Navidad!','Glædelig jul!'],
+      ['¡Feliz Año Nuevo!','Godt nytår!'],
+      ['¡Felices fiestas!','God jul og godt nytår! (god højtid)'],
+      ['¡Felices vacaciones!','God ferie!'],
+      ['¡Feliz Navidad y próspero Año Nuevo!','Glædelig jul og godt nytår!'],
+      ['Te deseo una feliz Navidad.','Jeg ønsker dig en glædelig jul.'],
+      ['¡Que lo pases muy bien!','Hav det rigtig godt!'],
+      ['¡Igualmente!','I lige måde!'],
+      ['Un abrazo.','Et knus.'],
+      ['¡Nos vemos en enero!','Vi ses i januar!']
+    ],
+    ej:[{
+      titulo:'Hvad siger du?',
+      tipo:'elige',
+      items:[
+        {q:'Glædelig jul!',          ops:['¡Feliz Navidad!','¡Feliz Año Nuevo!','¡Felices vacaciones!'], ok:'¡Feliz Navidad!'},
+        {q:'Godt nytår!',            ops:['¡Feliz Año Nuevo!','¡Feliz Navidad!','¡Igualmente!'],         ok:'¡Feliz Año Nuevo!'},
+        {q:'I lige måde!',           ops:['¡Igualmente!','Un abrazo.','¡Felices fiestas!'],             ok:'¡Igualmente!'},
+        {q:'Vi ses i januar!',       ops:['¡Nos vemos en enero!','¡Que lo pases bien!','¡Felices vacaciones!'], ok:'¡Nos vemos en enero!'},
+        {q:'Et knus.',               ops:['Un abrazo.','Un regalo.','Una vela.'],                       ok:'Un abrazo.'},
+        {q:'¡Feliz Navidad! — svar:', ops:['¡Igualmente!','¡Hola!','¿Puedo ir al baño?'],               ok:'¡Igualmente!'}
+      ]
+    }] },
+
+  /* ── C · LA NAVIDAD EN ESPAÑA ─────────────────────────── */
+  { letra:'C', es:'La Navidad en España', da:'Jul i Spanien',
+    nota:'Meget er som i Danmark — men ikke alt! Hvad er mest mærkeligt?',
+    html:
+      '<div class="tabla-scroll">'+
+      '<table class="v3">'+
+        '<tr><th>Fecha<small>dato</small></th><th>🇪🇸 España</th><th>🇩🇰 Dinamarca</th></tr>'+
+        '<tr><td class="v3-quien">22 dic.</td>'+
+            '<td><b>El Gordo</b><small>stort julelotteri — børn synger tallene i tv</small></td><td>—</td></tr>'+
+        '<tr><td class="v3-quien">24 dic.</td>'+
+            '<td><b>Nochebuena</b><small>stor middag med familien</small></td>'+
+            '<td><b>Juleaften</b><small>and, risalamande, gaver</small></td></tr>'+
+        '<tr><td class="v3-quien">25 dic.</td>'+
+            '<td><b>Navidad</b><small>nogle får gaver af Papá Noel</small></td>'+
+            '<td><b>Juledag</b><small>julefrokost</small></td></tr>'+
+        '<tr><td class="v3-quien">31 dic.</td>'+
+            '<td><b>Nochevieja</b><small>12 vindruer — én for hvert klokkeslag 🍇</small></td>'+
+            '<td><b>Nytårsaften</b><small>kransekage og man hopper ned fra stolen</small></td></tr>'+
+        '<tr class="v3-ny"><td class="v3-quien">6 ene.</td>'+
+            '<td><b>Los Reyes Magos</b><small>de hellige tre konger kommer med GAVERNE!</small></td><td>—</td></tr>'+
+      '</table></div>'+
+      '<div class="ojo">🎁 I Spanien får mange børn de store gaver den <b>6. januar</b> — fra <b>los Reyes Magos</b>, ikke fra julemanden.<br>'+
+      '🍇 Til nytår spiser man <b>12 uvas</b> (vindruer) på 12 sekunder. Kan du nå det?<br>'+
+      '🍬 Man spiser <b>turrón</b> (en slags nougat/marcipan-bar) i stedet for risalamande.</div>',
+    ej:[{
+      titulo:'España o Dinamarca?',
+      tipo:'elige',
+      ops:['España','Dinamarca','Las dos'],
+      items:[
+        {q:'Man spiser 12 vindruer til nytår.',          ok:'España'},
+        {q:'De store gaver kommer den 6. januar.',       ok:'España'},
+        {q:'Man spiser risalamande.',                    ok:'Dinamarca'},
+        {q:'Man spiser middag med familien den 24.',     ok:'Las dos'},
+        {q:'Man hopper ned fra en stol kl. 12.',         ok:'Dinamarca'},
+        {q:'Man spiser turrón.',                         ok:'España'},
+        {q:'Man har et juletræ: el árbol de Navidad.',   ok:'Las dos'}
+      ]
+    }] },
+
+  /* ── D · PALABRAS BONITAS ─────────────────────────────── */
+  { letra:'D', es:'Palabras bonitas', da:'Søde ord',
+    nota:'Vinteren er mørk — et sødt ord gør en forskel. Tryk på 🔊.<br>'+
+         '<b>-o</b> til en dreng, <b>-a</b> til en pige: simpátic<b>o</b> / simpátic<b>a</b>.',
+    frases:[
+      ['Eres muy simpático / simpática.','Du er meget sød / venlig.'],
+      ['Eres muy divertido / divertida.','Du er meget sjov.'],
+      ['Eres genial.','Du er fantastisk.'],
+      ['Eres un buen amigo / una buena amiga.','Du er en god ven / veninde.'],
+      ['Me gusta tu sonrisa.','Jeg kan godt lide dit smil.'],
+      ['Me gusta tu estilo.','Jeg kan godt lide din stil.'],
+      ['Siempre me ayudas.','Du hjælper mig altid.'],
+      ['Gracias por todo.','Tak for alt.'],
+      ['¡Eres una estrella!','Du er en stjerne!']
+    ],
+    ej:[{
+      titulo:'-o eller -a?',
+      nota:'Hvem taler du til? Vælg den rigtige endelse.',
+      tipo:'elige',
+      items:[
+        {q:'Til Emma: Eres muy simpátic___.',   ops:['a','o'], ok:'a'},
+        {q:'Til Oliver: Eres muy divertid___.', ops:['o','a'], ok:'o'},
+        {q:'Til Freja: Eres una buen___ amiga.', ops:['a','o'], ok:'a'},
+        {q:'Til Noah: Eres un buen amig___.',   ops:['o','a'], ok:'o'},
+        {q:'Til Ida: Eres muy divertid___.',    ops:['a','o'], ok:'a'}
+      ]
+    }] },
+
+  /* ── E · TE DESEO… ────────────────────────────────────── */
+  { letra:'E', es:'Te deseo…', da:'Jeg ønsker dig…',
+    nota:'Byg dit eget juleønske: <b>Te deseo</b> + noget godt.',
+    html:
+      '<div class="formula"><span>TE DESEO</span><em>+</em><span class="inf">algo bonito</span></div>'+
+      '<div class="corte">Te deseo <b>una feliz Navidad</b>.</div>'+
+      '<div class="corte">Te deseo <b>muchos regalos</b>. 🎁</div>'+
+      '<div class="corte">Te deseo <b>mucho chocolate</b>. 🍫</div>'+
+      '<div class="corte">Te deseo <b>unas vacaciones bonitas</b>.</div>'+
+      '<div class="corte">Te deseo <b>mucha nieve</b>. ❄️</div>'+
+      '<div class="ojo">💡 <b>mucho</b> chocolate (el) · <b>mucha</b> nieve (la) · <b>muchos</b> regalos (flere)<br>'+
+      'Samme regel som før: <b>-o</b> med el, <b>-a</b> med la.</div>',
+    ej:[{
+      titulo:'mucho, mucha eller muchos?',
+      tipo:'elige',
+      items:[
+        {q:'Te deseo ___ chocolate. <small>(el chocolate)</small>', ops:['mucho','mucha','muchos'], ok:'mucho'},
+        {q:'Te deseo ___ nieve. <small>(la nieve)</small>',         ops:['mucha','mucho','muchos'], ok:'mucha'},
+        {q:'Te deseo ___ regalos. <small>(los regalos)</small>',    ops:['muchos','mucho','mucha'], ok:'muchos'},
+        {q:'Te deseo ___ suerte. <small>(la suerte = held)</small>',ops:['mucha','mucho','muchos'], ok:'mucha'}
+      ]
+    }] }
+
+],
+
+/* ── MI TARJETA: postal de Navidad para un compañero ─────── */
+tarjeta: {
+  es:'Mi postal de Navidad',
+  da:'Mit julekort',
+  nota:'🎅 <b>Hemmelig nisse:</b> du trækker et navn. Skriv et julekort til den person — kun søde ord! '+
+       'Læreren læser kortene højt, og klassen gætter, hvem der har skrevet.',
+  lineas:[
+    ['Querido / Querida ', 'navn', ':'],
+    ['¡Feliz Navidad!', null, ''],
+    ['Eres muy ', 'simpático/a, divertido/a, genial…', '.'],
+    ['Me gusta tu ', 'sonrisa, estilo…', '.'],
+    ['Te deseo ', 'mucho chocolate, muchos regalos…', '.'],
+    ['Un abrazo, ', 'dit navn — eller hemmeligt! 🤫', '']
+  ]
+},
+
+/* ── CHECKLIST ───────────────────────────────────────────── */
+checklist: [
+  ['Sé decir ¡Feliz Navidad! y ¡Feliz Año Nuevo!','Jeg kan sige glædelig jul og godt nytår.'],
+  ['Sé 10 palabras de Navidad con el / la.','Jeg kan 10 juleord med el / la.'],
+  ['Sé 3 cosas de la Navidad en España.','Jeg kender 3 ting om jul i Spanien.'],
+  ['Puedo decir algo bonito a un compañero.','Jeg kan sige noget sødt til en klassekammerat.'],
+  ['Puedo escribir una postal de Navidad.','Jeg kan skrive et julekort.']
+],
+
+/* ── Palabras para escucha, puzle, el/la y LinguaStrike ──── */
+vocab: [
+  {es:'la Navidad',         da:'julen',       gen:'fem'},
+  {es:'el árbol',           da:'træet',       gen:'masc'},
+  {es:'la estrella',        da:'stjernen',    gen:'fem'},
+  {es:'el regalo',          da:'gaven',       gen:'masc'},
+  {es:'la nieve',           da:'sneen',       gen:'fem'},
+  {es:'la vela',            da:'lyset',       gen:'fem'},
+  {es:'el reno',            da:'rensdyret',   gen:'masc'},
+  {es:'el muñeco de nieve', da:'snemanden',   gen:'masc'},
+  {es:'la galleta',         da:'småkagen',    gen:'fem'},
+  {es:'el chocolate',       da:'chokoladen',  gen:'masc'},
+  {es:'la familia',         da:'familien',    gen:'fem'},
+  {es:'el calcetín',        da:'sokken',      gen:'masc'},
+  {es:'la campana',         da:'klokken',     gen:'fem'},
+  {es:'el invierno',        da:'vinteren',    gen:'masc'},
+  {es:'la cena',            da:'aftensmaden', gen:'fem'},
+  {es:'el gorro',           da:'huen',        gen:'masc'}
+],
+
+/* ── Frases para el ejercicio de parejas ─────────────────── */
+frases: [
+  {es:'¡Feliz Navidad!',               da:'Glædelig jul!'},
+  {es:'¡Feliz Año Nuevo!',             da:'Godt nytår!'},
+  {es:'¡Felices vacaciones!',          da:'God ferie!'},
+  {es:'¡Igualmente!',                  da:'I lige måde!'},
+  {es:'Un abrazo.',                    da:'Et knus.'},
+  {es:'¡Nos vemos en enero!',          da:'Vi ses i januar!'},
+  {es:'Te deseo una feliz Navidad.',   da:'Jeg ønsker dig en glædelig jul.'},
+  {es:'Eres muy divertido.',           da:'Du er meget sjov.'},
+  {es:'Me gusta tu sonrisa.',          da:'Jeg kan godt lide dit smil.'},
+  {es:'Gracias por todo.',             da:'Tak for alt.'},
+  {es:'¡Eres una estrella!',           da:'Du er en stjerne!'}
+]
+
+};
+</script>
+
+  <script src="mini.js"></script>
+  <script src="tema.js"></script>
+</body>
+</html>
