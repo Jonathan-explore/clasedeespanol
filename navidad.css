@@ -1,0 +1,409 @@
+/* ============================================================
+   navidad.css — la Navidad «hygge» de toda la web
+   ------------------------------------------------------------
+   Todo cuelga de html.jul, la clase que pone navidad.js solo del
+   1 de diciembre al 6 de enero. Fuera de esas fechas este archivo
+   no hace nada.
+
+   · Hyggeaften (tema oscuro): noche cálida, luz de vela, dorado,
+     rojo y verde abeto. Es el de temporada por defecto.
+   · Tema claro (☀️): el de siempre con acentos rojos y verdes.
+   · html.jul-mini (pasarela.html): solo nieve y nisse, sin tocar
+     sus colores.
+
+   Pensado primero para el móvil. Con «reducir movimiento» no cae
+   nieve ni parpadea nada.
+   Notas y pruebas: tools/navidad/README.md
+   ============================================================ */
+
+/* ══ 1 · COLORES ═════════════════════════════════════════════ */
+
+/* Hyggeaften: noche de invierno con luz de vela */
+html.jul:not(.jul-mini):not([data-theme="light"]){
+  --deep:#0b1122;
+  --deep2:#121a30;
+  --glass:rgba(255,236,210,.05);
+  --glass-border:rgba(255,226,190,.13);
+  --glass-border-hover:rgba(255,226,190,.28);
+  --glow:#ffd166;          /* luz de vela */
+  --glow2:#ff7a85;         /* rojo navideño */
+  --glow3:#7fd99a;         /* abeto */
+  --glow4:#ffa94d;
+  --text:#f3ead9;
+  --text-dim:#b9aa93;
+  --text-muted:#6f6455;
+  --text-strong:#fff8ec;
+  --fl-surface:rgba(255,236,210,.04);
+  --fl-surface-2:rgba(255,236,210,.07);
+  --fl-surface-3:rgba(255,236,210,.10);
+}
+html.jul:not(.jul-mini):not([data-theme="light"]) body{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='26' r='.9' opacity='.7'/%3E%3Ccircle cx='96' cy='12' r='.6' opacity='.5'/%3E%3Ccircle cx='160' cy='48' r='1.1' opacity='.8'/%3E%3Ccircle cx='62' cy='84' r='.6' opacity='.45'/%3E%3Ccircle cx='200' cy='118' r='.8' opacity='.6'/%3E%3Ccircle cx='130' cy='150' r='.6' opacity='.4'/%3E%3Ccircle cx='34' cy='170' r='1' opacity='.65'/%3E%3Ccircle cx='182' cy='196' r='.6' opacity='.45'/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px,
+    radial-gradient(ellipse 130% 55% at 50% 112%,rgba(255,150,70,.20),transparent 62%),
+    linear-gradient(180deg,#070d1d 0%,#0d1530 55%,#18172b 100%);
+  background-attachment:fixed;
+}
+
+/* El fondo fluido azul y las partículas turquesa se apagan:
+   aquí ya están la nieve y la luz de vela. */
+html.jul:not(.jul-mini) #fluid-bg,
+html.jul:not(.jul-mini) .particle{display:none}
+
+html.jul:not(.jul-mini):not([data-theme="light"]) .orb-1{background:radial-gradient(circle,rgba(255,190,100,.20),transparent 70%)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .orb-2{background:radial-gradient(circle,rgba(230,70,90,.16),transparent 70%)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .orb-3{background:radial-gradient(circle,rgba(90,190,130,.12),transparent 70%)}
+
+html.jul:not(.jul-mini):not([data-theme="light"]) .top-bar{background:rgba(9,13,30,.82)}
+html.jul:not(.jul-mini) .top-bar::after{background:linear-gradient(90deg,transparent,rgba(255,209,102,.30),rgba(255,122,133,.25),transparent)}
+html.jul:not(.jul-mini) .home-footer .footer-line{background:linear-gradient(90deg,transparent,rgba(255,209,102,.35),rgba(255,122,133,.3),transparent)}
+
+/* Lo que en la web normal es turquesa a mano (no usa variables) */
+html.jul:not(.jul-mini):not([data-theme="light"]) .hs-badge{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.35)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .card-bg-glow-1,
+html.jul:not(.jul-mini):not([data-theme="light"]) .card-bg-glow-5{background:radial-gradient(ellipse at 0% 100%,rgba(255,209,102,.16),transparent 60%)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .card-bg-glow-2{background:radial-gradient(ellipse at 100% 0%,rgba(255,122,133,.16),transparent 60%)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .card-bg-glow-3,
+html.jul:not(.jul-mini):not([data-theme="light"]) .card-bg-glow-4{background:radial-gradient(ellipse at 0% 0%,rgba(127,217,154,.14),transparent 60%)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .card-inner{background:rgba(16,22,44,.72)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .bloque{background:rgba(16,22,44,.66)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .back-btn{background:rgba(16,22,44,.85)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .tema-tool,
+html.jul:not(.jul-mini):not([data-theme="light"]) .frase-play,
+html.jul:not(.jul-mini):not([data-theme="light"]) .save-btn{background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.30)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .tema-tool:hover,
+html.jul:not(.jul-mini):not([data-theme="light"]) .frase-play:hover,
+html.jul:not(.jul-mini):not([data-theme="light"]) .opt-btn:hover,
+html.jul:not(.jul-mini):not([data-theme="light"]) .num:hover{background:rgba(255,209,102,.16);border-color:rgba(255,209,102,.38)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .tab-btn.active{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.38);box-shadow:0 2px 12px rgba(255,209,102,.12)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .tarjeta-in:focus{background:rgba(255,209,102,.07)}
+html.jul:not(.jul-mini):not([data-theme="light"]) .admin-input:focus,
+html.jul:not(.jul-mini):not([data-theme="light"]) .ordbog-search:focus{box-shadow:0 0 0 3px rgba(255,209,102,.14)}
+
+/* Tema claro en temporada: el de siempre, con acentos rojo y abeto */
+html.jul:not(.jul-mini)[data-theme="light"]{
+  --glow:#b3242f;
+  --glow2:#1f6b45;
+  --glow3:#b8862b;
+  --glow4:#b8862b;
+}
+html.jul:not(.jul-mini)[data-theme="light"] .orb-1{background:radial-gradient(circle,rgba(220,90,90,.20),transparent 70%)}
+html.jul:not(.jul-mini)[data-theme="light"] .orb-2{background:radial-gradient(circle,rgba(110,170,130,.26),transparent 70%)}
+html.jul:not(.jul-mini)[data-theme="light"] .orb-3{background:radial-gradient(circle,rgba(230,190,110,.24),transparent 70%)}
+html.jul:not(.jul-mini)[data-theme="light"] .hs-badge{background:rgba(179,36,47,.08);border-color:rgba(179,36,47,.24)}
+
+/* ══ 2 · NIEVE ═══════════════════════════════════════════════ */
+.jul-nieve{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.jul-nieve i{
+  position:absolute;top:-12px;border-radius:50%;
+  background:#fff;box-shadow:0 0 5px rgba(255,255,255,.55);
+  animation:jul-cae linear infinite;will-change:transform;
+}
+html.jul[data-theme="light"] .jul-nieve i{background:#cfdcec;box-shadow:0 0 0 1px rgba(120,150,190,.25)}
+@keyframes jul-cae{to{transform:translate3d(var(--deriva,0px),110vh,0)}}
+
+/* ══ 3 · GUIRNALDA: luces y julehjerter ══════════════════════ */
+.jul-guirnalda{
+  /* z-index 1: detrás del contenido de la página (#app-shell), para no tapar «← Temaer» */
+  position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:40px;z-index:1;
+  pointer-events:none;overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='20'%3E%3Cpath d='M0 1 Q17 17 34 1 Q51 17 68 1' fill='none' stroke='%232f5d3a' stroke-width='1.8'/%3E%3C/svg%3E") 0 0/68px 20px repeat-x;
+}
+/* En la portada cuelga del borde de abajo de la barra */
+.top-bar .jul-guirnalda{position:absolute;top:100%;margin-top:-2px}
+.jul-bombilla{
+  position:absolute;top:8px;width:9px;height:13px;margin-left:-4.5px;
+  border-radius:50% 50% 50% 50% / 42% 42% 58% 58%;
+  background:var(--c);box-shadow:0 0 7px 1px var(--c);
+  animation:jul-luz 2.2s ease-in-out infinite;
+}
+.jul-bombilla::before{
+  content:'';position:absolute;top:-3px;left:2px;width:5px;height:4px;
+  border-radius:1px;background:#28472f;
+}
+.jul-bombilla.c0{--c:#ffd166}
+.jul-bombilla.c1{--c:#ff5d6c}
+.jul-bombilla.c2{--c:#fff1c9}
+.jul-bombilla.c3{--c:#6fdc8c}
+@keyframes jul-luz{0%,100%{opacity:1}50%{opacity:.45}}
+html.jul[data-theme="light"] .jul-bombilla{box-shadow:0 0 4px var(--c),0 1px 2px rgba(0,0,0,.25)}
+html.jul[data-theme="light"] .jul-bombilla.c2{--c:#f4c542}
+
+.jul-corazon{
+  position:absolute;top:9px;width:20px;height:28px;margin-left:-10px;
+  transform-origin:50% 0;animation:jul-mece 3.4s ease-in-out infinite;
+}
+.jul-corazon svg{position:absolute;bottom:0;left:0;width:20px;height:22px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.jul-corazon::before{content:'';position:absolute;top:0;left:9.5px;width:1px;height:8px;background:rgba(255,236,210,.55)}
+html.jul[data-theme="light"] .jul-corazon::before{background:rgba(0,0,0,.3)}
+@keyframes jul-mece{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* ══ 4 · PORTADA ═════════════════════════════════════════════ */
+
+/* Hueco para la guirnalda que cuelga de la barra */
+html.jul:not(.jul-mini) .home-inner{padding-top:calc(5rem + 30px)}
+/* El nisse guía se sienta a la derecha, encima del regalo: el texto
+   de la cabecera de Temas no llega hasta él */
+html.jul #sec-temas .hs-head{padding-right:74px}
+html.jul #sec-temas .hs-head::after{display:none}
+
+/* Logo 🎄: se puede tocar */
+html.jul .top-bar-logo .logo-icon{cursor:pointer;display:inline-block;transition:transform .3s}
+html.jul .top-bar-logo .logo-icon.salta{animation:jul-salta .6s ease}
+
+/* Saludo + kalenderlys */
+.jul-hilsen{
+  display:flex;align-items:flex-end;justify-content:center;gap:.95rem;
+  margin:1.1rem auto 0;padding:.75rem 1.3rem .75rem 1rem;max-width:22rem;
+  border-radius:22px;text-align:left;
+  background:linear-gradient(135deg,rgba(255,209,102,.10),rgba(255,122,133,.08));
+  border:1px solid rgba(255,209,102,.28);
+  animation:fadeInUp .8s ease-out .15s both;
+}
+html.jul[data-theme="light"] .jul-hilsen{background:linear-gradient(135deg,#fff7e6,#fff);border-color:rgba(179,36,47,.20);box-shadow:0 4px 18px rgba(179,36,47,.07)}
+.jul-hilsen-txt{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.jul-hilsen-txt .es{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;font-weight:700;color:var(--text-strong);line-height:1.2}
+.jul-hilsen-txt .es .hs-da{font-family:'Inter','DM Sans',sans-serif;font-style:normal;font-size:.8rem;font-weight:500}
+.jul-hilsen-txt .dage{font-size:.9rem;font-weight:500;color:var(--text)}
+.jul-hilsen-txt .dage strong{font-size:1.25rem;font-weight:800;color:var(--glow)}
+.jul-hilsen-emoji{font-size:2.4rem;line-height:1}
+
+/* La vela: más corta cada día que pasa (--resto = días que quedan / 24) */
+.jul-lys{position:relative;flex-shrink:0;width:30px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.jul-lys-voks{
+  position:relative;width:20px;height:calc(10px + var(--resto,1) * 56px);
+  border-radius:3px 3px 2px 2px;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 5px,rgba(196,30,45,.75) 5px 6px),
+    linear-gradient(90deg,#efe6d6,#fffaf0 45%,#e6dccb);
+}
+.jul-lys-voks::after{   /* la franja roja del kalenderlys */
+  content:'';position:absolute;top:0;bottom:0;left:3px;width:2px;background:rgba(196,30,45,.6);
+}
+.jul-lys-plato{width:30px;height:6px;border-radius:0 0 50% 50% / 0 0 100% 100%;background:linear-gradient(#e7b94b,#a8781e)}
+.jul-lys-mecha{width:2px;height:4px;background:#3a2a1a}
+.jul-llama{
+  width:10px;height:16px;margin-bottom:-1px;
+  border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 50% 75%,#fff6c8 0 25%,#ffd166 45%,#ff8a3d 80%);
+  transform-origin:50% 90%;
+  animation:jul-llama 1.4s ease-in-out infinite alternate;
+  box-shadow:0 0 14px 4px rgba(255,190,90,.45),0 0 34px 10px rgba(255,160,70,.18);
+}
+@keyframes jul-llama{
+  0%{transform:rotate(-3deg) scale(1,1)}
+  40%{transform:rotate(2deg) scale(.94,1.06)}
+  100%{transform:rotate(-1deg) scale(1.03,.95)}
+}
+
+/* El tema de la semana, envuelto como un regalo */
+html.jul .hs .mc-hero{--cinta-x:62px}
+html.jul .hs .mc-hero .card-inner{
+  background:
+    radial-gradient(circle at 85% 10%,rgba(255,214,140,.14),transparent 45%),
+    linear-gradient(140deg,#9b2232,#6a1426 70%,#561020);
+  border-color:rgba(255,209,102,.5);
+  box-shadow:0 10px 34px rgba(120,20,40,.35),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html.jul .hs .mc-hero .card-inner::before{   /* la cinta */
+  content:'';position:absolute;top:0;bottom:0;left:var(--cinta-x);width:14px;z-index:0;
+  background:linear-gradient(90deg,#c9952e,#ffe08a 45%,#c9952e);
+  box-shadow:0 0 0 1px rgba(110,60,0,.25);
+}
+html.jul .hs .mc-hero::after{                /* el lazo, encima de la cinta */
+  content:'';position:absolute;z-index:4;pointer-events:none;
+  top:-15px;left:calc(var(--cinta-x) - 15px);width:44px;height:30px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'%3E%3Cg fill='%23f6c94f' stroke='%23a8741a' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M20 16 L12 29 L16 27.5 L18.5 29.5 L22 17Z'/%3E%3Cpath d='M24 16 L32 29 L28 27.5 L25.5 29.5 L22 17Z'/%3E%3Cpath d='M22 14 C14 1 1 4 4 12 C6 19 16 18 22 14Z'/%3E%3Cpath d='M22 14 C30 1 43 4 40 12 C38 19 28 18 22 14Z'/%3E%3Ccircle cx='22' cy='14' r='4.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));
+}
+html.jul .hs .mc-hero .card-icon-wrap{
+  position:relative;z-index:1;border-radius:50%;
+  background:#fff6e2;border:2px solid #f6c94f;box-shadow:0 3px 10px rgba(0,0,0,.25);
+}
+html.jul .hs .mc-hero .card-num{color:#ffe08a;opacity:1}
+html.jul .hs .mc-hero .card-title{color:#fff8ec}
+html.jul .hs .mc-hero .card-desc{color:rgba(255,238,220,.88)}
+html.jul .hs .mc-hero .hs-badge{color:#ffe08a;background:rgba(0,0,0,.18);border-color:rgba(255,224,138,.4)}
+html.jul .hs .mc-hero .hs-badge .cb-dot{background:#ffe08a;box-shadow:0 0 10px #ffe08a}
+html.jul .hs .mc-hero .hs-cta{
+  color:#5a0f1e;background:linear-gradient(135deg,#ffe9a8,#f6c94f);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+html.jul .hs .mc-hero .card-shine{background:linear-gradient(135deg,rgba(255,255,255,.10) 0%,transparent 45%)}
+
+/* Nieve encima de las tarjetas */
+html.jul .hs .menu-card:not(.card-soon):not(.mc-hero)::before{
+  content:'';position:absolute;z-index:3;pointer-events:none;
+  top:-5px;left:16px;right:16px;height:13px;border-radius:8px 8px 0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='13'%3E%3Cpath d='M0 0H96V6C92 6 91 9 87 9S82 5 77 5 72 11 66 11 61 6 56 6 52 8 47 8 43 4 38 4 33 10 27 10 23 6 18 6 14 8 10 8 6 5 0 5Z' fill='%23fbfdff'/%3E%3C/svg%3E") 0 0/96px 13px repeat-x;
+  filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.22));
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+html.jul .hs .menu-card:not(.card-soon):hover::before{transform:translateY(-4px)}
+html.jul[data-theme="light"] .hs .menu-card:not(.card-soon):hover::before{transform:translateY(-8px)}
+
+/* ══ 5 · NISSER ══════════════════════════════════════════════ */
+span.jul-nisse{display:block}
+.jul-nisse svg{display:block;width:100%;height:100%;overflow:visible}
+.jul-nisse .piernas{transform-origin:30px 56px;animation:jul-piernas 1.6s ease-in-out infinite alternate}
+.jul-nisse .brazo{transform-origin:41px 47px}
+@keyframes jul-piernas{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes jul-saluda{0%,100%{transform:rotate(0)}25%{transform:rotate(-38deg)}50%{transform:rotate(-14deg)}75%{transform:rotate(-38deg)}}
+@keyframes jul-salta{0%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-6deg)}55%{transform:translateY(0) rotate(4deg)}75%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes jul-aparece{from{opacity:0;transform:translateY(12px) scale(.8)}to{opacity:1;transform:none}}
+
+/* El nisse guía, sentado encima del tema de la semana */
+html.jul .hs-semana{position:relative}
+.jul-guia-caja{
+  position:absolute;z-index:5;top:-62px;right:16px;width:66px;height:79px;
+  animation:jul-aparece .6s ease-out .7s both;
+}
+.jul-guia{
+  display:block;width:100%;height:100%;
+  padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.jul-guia .brazo{animation:jul-saluda 2.4s ease-in-out 1.5s 2}
+.jul-guia.salta{animation:jul-salta .7s ease}
+.jul-guia.salta .brazo{animation:jul-saluda .9s ease-in-out}
+.jul-guia:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:12px}
+
+.jul-bocadillo{
+  position:absolute;z-index:6;right:calc(100% - 6px);bottom:62%;
+  width:max-content;max-width:min(240px,62vw);
+  padding:.65rem .85rem;border-radius:16px 16px 4px 16px;
+  font-size:.84rem;line-height:1.4;font-weight:500;text-align:left;
+  color:#2a1a12;background:#fff8ec;box-shadow:0 8px 24px rgba(0,0,0,.3);
+  opacity:0;transform:translateY(6px) scale(.95);transform-origin:100% 100%;
+  transition:opacity .25s,transform .25s;pointer-events:none;
+}
+.jul-bocadillo.ver{opacity:1;transform:none}
+.jul-bocadillo b{color:#b3242f}
+
+/* Los nisser escondidos («Find nissen»): uno por página */
+.jul-escondite{position:relative}
+.jul-escondido{
+  position:absolute;z-index:6;top:-37px;width:40px;height:48px;margin-left:-20px;
+  padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.jul-escondido::after{content:'';position:absolute;inset:-6px}   /* más fácil de pulsar con el dedo */
+.jul-escondido.salta{animation:jul-salta .7s ease}
+.jul-escondido.ya .brazo{animation:jul-saluda 2.4s ease-in-out infinite}
+.jul-escondido:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:10px}
+
+/* ══ 6 · CONTADOR «Find nissen» y su panel ═══════════════════ */
+.jul-contador{
+  display:inline-flex;align-items:center;gap:.3rem;flex-shrink:0;
+  min-height:34px;padding:.2rem .7rem .2rem .3rem;border-radius:50px;
+  font:700 .8rem/1 'Inter','DM Sans',sans-serif;color:var(--text);
+  background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.jul-contador .cara{width:26px;height:26px;flex-shrink:0}
+.jul-contador.todos{background:linear-gradient(135deg,#ffe9a8,#f6c94f);color:#5a0f1e;border-color:#f6c94f}
+html.jul[data-theme="light"] .jul-contador:not(.todos){background:rgba(179,36,47,.07);border-color:rgba(179,36,47,.25)}
+.top-bar .jul-contador{margin-right:.25rem}
+/* En las páginas sin barra de arriba, flota arriba a la derecha */
+.jul-contador.flota{
+  position:fixed;z-index:50;
+  top:max(.9rem,env(safe-area-inset-top,0px));right:max(1.25rem,env(safe-area-inset-right,0px));
+  min-height:44px;padding-right:.85rem;
+  background:rgba(16,22,44,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+html.jul[data-theme="light"] .jul-contador.flota:not(.todos){background:rgba(255,255,255,.92)}
+body.spil-active .jul-contador,
+body.spil-active .jul-nieve,
+body.spil-active .jul-guirnalda{display:none}
+
+.jul-fondo{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,6,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  animation:jul-fade .2s ease-out;
+}
+@keyframes jul-fade{from{opacity:0}}
+.jul-panel{
+  position:relative;width:100%;max-width:440px;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;
+  padding:1.4rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px));
+  border-radius:26px 26px 0 0;color:#2a1a12;
+  background:linear-gradient(180deg,#fff8ec,#fbeedd);
+  box-shadow:0 -12px 40px rgba(0,0,0,.35);
+  animation:jul-sube .32s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes jul-sube{from{transform:translateY(100%)}}
+@media(min-width:641px){
+  .jul-fondo{align-items:center}
+  .jul-panel{border-radius:26px;max-height:86vh}
+}
+.jul-panel-cierra{
+  position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border:0;border-radius:50%;
+  background:rgba(0,0,0,.05);color:#5a3a2a;font-size:1.1rem;cursor:pointer;
+}
+.jul-panel-cab{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem;padding-right:2.5rem}
+.jul-panel-cab .jul-nisse{width:56px;height:67px;flex-shrink:0}
+.jul-panel h2{font-family:'Playfair Display',serif;font-size:1.45rem;line-height:1.15;color:#7a1626}
+.jul-panel p{font-size:.88rem;line-height:1.45;color:#5a4636;margin-top:.2rem}
+.jul-barra{height:12px;border-radius:12px;background:rgba(0,0,0,.07);overflow:hidden;margin:.2rem 0 .4rem}
+.jul-barra i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#c0392b,#f6c94f)}
+.jul-cuenta{font-size:.85rem;font-weight:700;color:#7a1626;margin-bottom:.8rem}
+.jul-lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.jul-lista a,.jul-lista span.hecho{
+  display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.45rem .7rem;border-radius:14px;
+  font-size:.86rem;font-weight:600;text-decoration:none;color:#3a2a1e;
+  background:#fff;border:1px solid rgba(0,0,0,.08);
+}
+.jul-lista a:active{transform:scale(.97)}
+.jul-lista span.hecho{background:#eaf6ec;border-color:rgba(31,107,69,.25);color:#1f6b45}
+.jul-lista .ico{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.jul-lista .aqui{outline:2px dashed #c0392b;outline-offset:-3px}
+
+/* Aviso al encontrar un nisse */
+.jul-aviso{
+  position:fixed;z-index:210;left:50%;bottom:calc(6.2rem + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:.6rem;width:max-content;max-width:min(90vw,360px);
+  padding:.7rem 1.1rem .7rem .7rem;border-radius:18px;
+  background:#fff8ec;color:#2a1a12;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transform:translate(-50%,20px);opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.3,1);
+  pointer-events:none;
+}
+.jul-aviso.ver{opacity:1;transform:translate(-50%,0)}
+.jul-aviso .jul-nisse{width:38px;height:46px;flex-shrink:0}
+.jul-aviso b{display:block;font-size:.95rem;color:#7a1626}
+.jul-aviso span{font-size:.82rem;color:#5a4636}
+
+/* Fiesta: todos encontrados */
+.jul-fiesta{text-align:center;padding-top:1.8rem}
+.jul-fiesta .jul-nisse{width:96px;height:115px;margin:0 auto .6rem;animation:jul-salta .8s ease 2}
+.jul-fiesta h2{font-size:1.7rem}
+.jul-fiesta .jul-boton{
+  margin-top:1.2rem;min-height:50px;padding:.8rem 1.6rem;border:0;border-radius:50px;
+  font:700 1rem 'Inter',sans-serif;color:#5a0f1e;background:linear-gradient(135deg,#ffe9a8,#f6c94f);
+  box-shadow:0 6px 18px rgba(160,110,20,.3);cursor:pointer;
+}
+
+/* Chispas (corazones, estrellas, copos) al tocar */
+.jul-chispa{
+  position:fixed;z-index:220;pointer-events:none;line-height:1;
+  margin:-.5em 0 0 -.5em;text-shadow:0 0 6px rgba(0,0,0,.25);
+}
+
+/* ══ 7 · MÓVIL ═══════════════════════════════════════════════ */
+@media(max-width:640px){
+  html.jul:not(.jul-mini) .home-inner{padding-top:calc(4.5rem + 30px)}
+  html.jul #sec-temas .hs-head{padding-right:64px}
+  html.jul .hs .mc-hero{--cinta-x:44px}
+  .jul-hilsen{margin-top:.9rem;padding:.65rem 1.1rem .65rem .85rem;gap:.8rem}
+  .jul-hilsen-txt .es{font-size:1.12rem}
+  .jul-guia-caja{top:-55px;width:58px;height:70px;right:12px}
+  .top-bar .jul-contador{padding-right:.6rem}
+}
+@media(max-width:380px){
+  .top-bar .logo-text{display:none}
+}
+
+/* ══ 8 · MENOS MOVIMIENTO ════════════════════════════════════ */
+@media(prefers-reduced-motion:reduce){
+  .jul-nieve{display:none}
+  .jul-bombilla,.jul-corazon,.jul-llama,.jul-nisse .piernas,.jul-nisse .brazo,
+  .jul-guia,.jul-guia-caja,.jul-escondido,.jul-fiesta .jul-nisse,.jul-chispa{animation:none!important}
+}

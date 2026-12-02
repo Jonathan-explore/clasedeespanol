@@ -199,6 +199,11 @@
 @media(max-width:560px){
   .hs-grid-temas,.hs-grid-juegos{grid-template-columns:1fr}
 }
+/* Móviles estrechos (360–400 px): «Tema de la semana · Ugens tema» no
+   cabe en una línea y se salía de la tarjeta: aquí puede partirse */
+@media(max-width:400px){
+  .hs-badge{white-space:normal;line-height:1.35;letter-spacing:.07em;border-radius:14px}
+}
 @media(prefers-reduced-motion:reduce){
   .hs-head,.hs-badge .cb-dot{animation:none}
 }

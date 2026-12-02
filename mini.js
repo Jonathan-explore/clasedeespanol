@@ -16,9 +16,11 @@ function $(id){ return document.getElementById(id); }
    sueltas salian siempre oscuras aunque la web estuviera en
    claro. Mismo valor por defecto que script.js: 'light'.    */
 (function initTheme(){
+  /* En Navidad (navidad.js pone window.JUL) el tema se guarda aparte
+     y por defecto es el oscuro «Hyggeaften», igual que en script.js */
   var t;
-  try{ t = localStorage.getItem('theme'); }catch(e){ t = null; }
-  document.documentElement.dataset.theme = (t || 'light') === 'light' ? 'light' : '';
+  try{ t = localStorage.getItem(window.JUL ? 'theme-jul' : 'theme'); }catch(e){ t = null; }
+  document.documentElement.dataset.theme = (t || (window.JUL ? 'dark' : 'light')) === 'light' ? 'light' : '';
 })();
 
 /* ── FONDO FLUIDO ───────────────────────────────────────── */
@@ -43,6 +45,13 @@ function $(id){ return document.getElementById(id); }
     });
   }
   function loop(){
+    /* Si no se ve (tema claro, Navidad o pestaña oculta), no se pinta:
+       se vuelve a mirar cada 400 ms, como en script.js */
+    var r = document.documentElement;
+    if(r.dataset.theme === 'light' || r.classList.contains('jul') || document.hidden){
+      setTimeout(function(){ requestAnimationFrame(loop); }, 400);
+      return;
+    }
     ctx.clearRect(0,0,W,H);
     ctx.fillStyle = '#0a0f1e'; ctx.fillRect(0,0,W,H);
     ctx.save();

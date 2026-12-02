@@ -271,7 +271,9 @@ function detectLang(text){
   function idle(){
     // En tema claro, con la pestaña oculta o dentro del juego no se ve el
     // canvas: en vez de un rAF a 60fps, re-chequeamos cada 400ms.
+    // En Navidad (html.jul) el canvas está oculto: lo sustituye navidad.css.
     return document.documentElement.dataset.theme==='light'
+      ||document.documentElement.classList.contains('jul')
       ||document.hidden
       ||document.body.classList.contains('spil-active');
   }
@@ -436,13 +438,16 @@ function applyTheme(t){
   const btn=document.getElementById('theme-toggle');
   if(btn){btn.textContent=t==='light'?'🌙':'☀️';}
 }
+/* En Navidad (navidad.js pone window.JUL) el tema se guarda aparte y por
+   defecto es el oscuro «Hyggeaften»; al acabar vuelve a valer 'theme'. */
 function initTheme(){
-  const saved=localStorage.getItem('theme')||'light';
+  const key=window.JUL?'theme-jul':'theme';
+  const saved=localStorage.getItem(key)||(window.JUL?'dark':'light');
   applyTheme(saved);
   document.getElementById('theme-toggle').addEventListener('click',()=>{
     const next=document.documentElement.dataset.theme==='light'?'dark':'light';
     applyTheme(next);
-    localStorage.setItem('theme',next);
+    localStorage.setItem(key,next);
   });
 }
 
