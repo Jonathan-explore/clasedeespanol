@@ -368,19 +368,19 @@
               <span class="ls-hud-label">KILLS</span>
               <span class="ls-hud-val" id="hud-kills">0</span>
             </div>
-            <div class="ls-hud-block">
+            <div class="ls-hud-block ls-hud-opt">
               <span class="ls-hud-label">ELITE</span>
               <span class="ls-hud-val" id="hud-elites">0</span>
             </div>
-            <div class="ls-hud-block">
+            <div class="ls-hud-block ls-hud-opt">
               <span class="ls-hud-label">PROJ</span>
               <span class="ls-hud-val" id="hud-proj">1</span>
             </div>
-            <div class="ls-hud-block">
+            <div class="ls-hud-block ls-hud-opt">
               <span class="ls-hud-label">RIGTIGE</span>
               <span class="ls-hud-val" id="hud-correct">0</span>
             </div>
-            <div class="ls-hud-block">
+            <div class="ls-hud-block ls-hud-opt">
               <span class="ls-hud-label">COMBO</span>
               <span class="ls-hud-val" id="hud-combo">×0</span>
             </div>
@@ -403,17 +403,12 @@
             </div>
           </div>
 
-          <div class="ls-weapons">
-            <div class="ls-weapon" id="wi-orb" style="display:none">
-              <span class="ls-weapon-icon">💎</span>
-              <span class="ls-weapon-lv" id="wi-orb-lv">0</span>
-            </div>
-            <div class="ls-weapon" id="wi-exp" style="display:none">
-              <span class="ls-weapon-icon">💥</span>
-              <span class="ls-weapon-lv" id="wi-exp-lv">0</span>
-            </div>
-          </div>
+          <!-- Armas que tienes (las pinta game.js) -->
+          <div class="ls-weapons" id="ls-weapons"></div>
         </div>
+
+        <!-- Pausa -->
+        <button id="ls-pause-btn" class="ls-pause-btn" type="button" aria-label="Pause">⏸</button>
 
         <!-- Toasts -->
         <div id="toasts" class="ls-toasts"></div>
@@ -440,9 +435,11 @@
             <h2 class="ls-panel-title">Bullet Heaven · Lær Spansk</h2>
             <p class="ls-panel-sub">Overlev bølger af fjender. Hver gang du stiger i niveau, vælger du en opgradering — men du skal svare rigtigt på et spansk spørgsmål for at få bonus-versionen.</p>
             <div class="ls-controls">
-              <div class="ls-ctrl"><kbd>W A S D</kbd><span>Bevæg dig</span></div>
-              <div class="ls-ctrl"><kbd>↑ ← ↓ →</kbd><span>Eller piletaster</span></div>
-              <div class="ls-ctrl"><span class="ls-ctrl-ico">🎯</span><span>Auto-skud mod nærmeste</span></div>
+              <div class="ls-ctrl ls-ctrl-touch"><span class="ls-ctrl-ico">👆</span><span>Sæt fingeren hvor som helst og træk for at bevæge dig</span></div>
+              <div class="ls-ctrl ls-ctrl-keys"><kbd>W A S D</kbd><span>Bevæg dig (eller piletaster)</span></div>
+              <div class="ls-ctrl ls-ctrl-keys"><kbd>P / Esc</kbd><span>Pause</span></div>
+              <div class="ls-ctrl"><span class="ls-ctrl-ico">🎯</span><span>Du skyder automatisk på den nærmeste fjende</span></div>
+              <div class="ls-ctrl"><span class="ls-ctrl-ico">⏱</span><span>Overlev i 5 minutter</span></div>
             </div>
             <button id="start-btn" class="ls-btn ls-btn-primary">▶ START</button>
           </div>
@@ -494,30 +491,15 @@
           </div>
         </div>
 
-        <!-- CHEST OVERLAY -->
-        <div id="chest-overlay" class="ls-overlay">
-          <div class="ls-panel">
-            <div class="ls-chest-icon">📦</div>
-            <h2 class="ls-panel-title">KISTE ÅBNET</h2>
-            <p class="ls-panel-sub">Tilfældig bonus opgradering!</p>
-            <div class="ls-chest-reward">
-              <div class="ls-chest-r-icon" id="cr-icon">✨</div>
-              <div class="ls-chest-r-name" id="cr-name">Opgradering</div>
-              <div class="ls-chest-r-desc" id="cr-desc">Beskrivelse</div>
-              <div class="ls-chest-r-bonus" id="cr-bonus">+bonus</div>
-            </div>
-            <button id="chest-close-btn" class="ls-btn ls-btn-primary">Fortsæt →</button>
-          </div>
-        </div>
-
-        <!-- BUFF OVERLAY (elite drops) -->
-        <div id="buff-overlay" class="ls-overlay">
-          <div class="ls-panel">
-            <div class="ls-buff-tier" id="buff-tier-badge">VAGT</div>
-            <h2 class="ls-panel-title" id="buff-title">VAGT BESEJRET</h2>
-            <p class="ls-panel-sub" id="buff-sub">Bonus aktiveret!</p>
-            <div id="buff-cards-container" class="ls-buff-cards"></div>
-            <button id="buff-close-btn" class="ls-btn ls-btn-primary">Fortsæt →</button>
+        <!-- PAUSE OVERLAY (cofres y élites ya no paran el juego: salen como aviso) -->
+        <div id="pause-overlay" class="ls-overlay">
+          <div class="ls-panel ls-panel-narrow">
+            <div class="ls-start-badge">PAUSE</div>
+            <h2 class="ls-panel-title">Spillet står stille</h2>
+            <p class="ls-panel-sub">Tryk på Fortsæt, når du er klar.</p>
+            <button id="pause-resume-btn" class="ls-btn ls-btn-primary" type="button">▶ Fortsæt</button>
+            <button id="pause-restart-btn" class="ls-btn" type="button">↺ Start forfra</button>
+            <button id="pause-menu-btn" class="ls-btn ls-btn-ghost" type="button">← Tilbage til menuen</button>
           </div>
         </div>
 
@@ -541,6 +523,7 @@
             <div class="ls-go-score-wrap">
               <div class="ls-go-score-label">SCORE</div>
               <div id="go-score" class="ls-go-score-val">0</div>
+              <div id="go-best" class="ls-go-best"></div>
             </div>
 
             <!-- Alias form -->
@@ -564,11 +547,12 @@
           </div>
         </div>
 
-        <!-- VIRTUAL JOYSTICK (solo móvil táctil; JS posiciona en el punto de toque) -->
+        <!-- JOYSTICK (aparece donde pones el dedo; game.js lo coloca) -->
         <div id="ls-joystick" class="ls-joystick" aria-hidden="true">
           <div class="joystick-base"></div>
           <div class="joystick-knob"></div>
         </div>
+        <div id="ls-touch-hint" class="ls-touch-hint" aria-hidden="true">👆 Sæt fingeren hvor som helst og træk for at bevæge dig</div>
 
       </div>
     </section>
