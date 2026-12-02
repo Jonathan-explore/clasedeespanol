@@ -51,4 +51,4 @@ hygge, mona y divertida, sin centrarse en aprender español.
 - Quitarlo del todo: `git revert <commit>` (el hash está más abajo).
 - Probar en local: `?jul=1`, `?jul=0`, `?jul-fecha=2026-12-24`.
 
-**Commit**: ver `git log --grep="Navidad hygge"`.
+**Commit**: `4c815a8` (subido a `origin/main` el 2026-12-02). Para deshacerlo: `git revert 4c815a8`.
