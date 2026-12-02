@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="pinturillo.css" />
   <link rel="stylesheet" href="despedida.css" />
   <link rel="stylesheet" href="forloeb.css" />
+  <link rel="stylesheet" href="portada.css" />
   <script>if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';</script>
 </head>
 <body>
@@ -54,277 +55,316 @@
         <header class="home-header">
           <div class="course-badge">
             <span class="cb-dot" aria-hidden="true"></span>
-            Nyt skoleår 2026/27 · 8.–9. årgang
+            <span><span lang="es">Español</span> · Spansk · 8.–9. årgang</span>
           </div>
           <div class="title-wrap" id="title-trigger" title="Triple-klik for admin-adgang">
-            <p class="subtitle">Spansk · ét tema om ugen</p>
             <h1 class="main-title">din <em>klasseværelsets</em> hjørne</h1>
-            <p class="tagline">Vælg ugens tema — præsentation, ord og øvelser samlet ét sted</p>
+            <p class="hs-lead"><span lang="es">¿Qué hacemos hoy?</span> <span class="hs-da">· Hvad skal vi lave i dag?</span></p>
           </div>
+          <nav class="hs-jump" aria-label="Gå til">
+            <a href="#sec-temas"><span aria-hidden="true">📚</span> <span lang="es">Temas</span> <span class="hs-da">· Temaer</span></a>
+            <a href="#sec-juegos"><span aria-hidden="true">🎮</span> <span lang="es">Juegos</span> <span class="hs-da">· Spil</span></a>
+            <a href="#sec-herramientas"><span aria-hidden="true">📖</span> <span lang="es">Diccionario</span> <span class="hs-da">· Ordbog</span></a>
+          </nav>
         </header>
 
-        <nav class="cards-grid" id="main-nav" role="navigation" aria-label="Ugens temaer">
+        <!-- =====================================================
+             PORTADA EN TRES SECCIONES (estilos en portada.css)
+               1 · Temas · Temaer
+               2 · Juegos · Spil
+               3 · Herramientas · Værktøjer
+             Cada nombre va en español y, detrás, en danés (class="hs-da").
+             ===================================================== -->
+        <nav class="hs" id="main-nav" aria-label="Menu">
 
-          <!-- =====================================================
-               UGENS TEMAER
-               Para añadir un tema nuevo cada semana:
-                 1. Copia _plantilla-tema.html  →  tema3.html
-                 2. Copia UNA tarjeta de aquí abajo y cambia
-                    data-href, número, título y descripción.
-               ===================================================== -->
-
-          <button class="menu-card" id="card-tema1" data-href="tema1.html" aria-label="¡Hola! Me presento">
-            <div class="card-bg-glow card-bg-glow-1"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">👋</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 1</span>
-                <h2 class="card-title">¡Hola! Me presento</h2>
-                <p class="card-desc">Hilse, sige sit navn, alder og hvor man bor</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <button class="menu-card" id="card-tema2" data-href="tema2.html" aria-label="¿Qué haces? Mi día">
-            <div class="card-bg-glow card-bg-glow-2"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">⏰</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 2</span>
-                <h2 class="card-title">¿Qué haces? Mi día</h2>
-                <p class="card-desc">Udsagnsord, min dagligdag og klokken</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <button class="menu-card" id="card-tema3" data-href="tema3.html" aria-label="¿El o la? Los artículos">
-            <div class="card-bg-glow card-bg-glow-3"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🔤</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 3</span>
-                <h2 class="card-title">¿El o la? Los artículos</h2>
-                <p class="card-desc">Artikler, dyr, tøj og farver — med sangen «Me gustas tú»</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <button class="menu-card" id="card-tema4" data-href="tema4.html" aria-label="Los verbos en -AR">
-            <div class="card-bg-glow card-bg-glow-4"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🗣️</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 4</span>
-                <h2 class="card-title">Los verbos en -AR</h2>
-                <p class="card-desc">Seks udsagnsord, tre endelser — byg dine egne sætninger</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <button class="menu-card" id="card-tema5" data-href="tema5.html" aria-label="Los verbos en -ER">
-            <div class="card-bg-glow card-bg-glow-5"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🍕</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 5</span>
-                <h2 class="card-title">Los verbos en -ER</h2>
-                <p class="card-desc">Samme regel som -ar — byt bare A ud med E</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <button class="menu-card" id="card-tema6" data-href="tema6.html" aria-label="Repaso y poder / querer">
-            <div class="card-bg-glow card-bg-glow-2"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🙋</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 6</span>
-                <h2 class="card-title">Repaso + poder y querer</h2>
-                <p class="card-desc">¿Puedo…? ¿Podemos…? — spørg om lov på spansk</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <button class="menu-card" id="card-tema7" data-href="tema7.html" aria-label="¿Qué quieres? Navidad">
-            <div class="card-bg-glow card-bg-glow-1"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🎄</span>
-                </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 7</span>
-                <h2 class="card-title">¿Qué quieres? 🎄</h2>
-                <p class="card-desc">Quiero, quieres, quiere — bestil på en café og sig hvad du ønsker dig til jul</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
-
-          <!-- Próximo tema: copia el bloque de arriba y cambia el data-href -->
-          <div class="menu-card card-soon" aria-hidden="true">
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🔒</span>
-                </div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Tema 8</span>
-                <h2 class="card-title">Snart…</h2>
-                <p class="card-desc">Næste uge</p>
+          <!-- ══════════ 1 · TEMAS · TEMAER ══════════ -->
+          <section class="hs-sec" id="sec-temas" aria-labelledby="h-temas">
+            <div class="hs-head">
+              <span class="hs-ico" aria-hidden="true">📚</span>
+              <div>
+                <h2 class="hs-title" id="h-temas"><span lang="es">Temas</span> <span class="hs-da">· Temaer</span></h2>
+                <p class="hs-desc"><span lang="es">Un tema cada semana</span> · Ét tema om ugen</p>
               </div>
             </div>
-          </div>
 
-          <!-- ===== EXTRA: ordbog og de to spil ===== -->
+            <!-- «Tema de la semana · Ugens tema»: el script de más abajo
+                 sube aquí la ÚLTIMA tarjeta de #temas-grid, en grande,
+                 y debajo la de «Snart». No se toca a mano. -->
+            <div class="hs-semana" id="tema-semana"></div>
 
-          <button class="menu-card" id="card-bingo" data-href="bingo.html" aria-label="Bingo en español">
-            <div class="card-bg-glow card-bg-glow-1"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🎱</span>
+            <h3 class="hs-sub"><span lang="es">Temas anteriores</span> · Tidligere temaer</h3>
+
+            <!-- Para añadir el tema de cada semana:
+                   1. Copia _plantilla-tema.html  →  temaN.html
+                   2. Copia la ÚLTIMA tarjeta de esta lista, pégala justo
+                      debajo y cambia href, id, número, icono, título y
+                      descripción (el título en español, la descripción en danés).
+                   3. Sube el número de la tarjeta «Snart» (card-soon).
+                 La nueva sale sola arriba como «Tema de la semana» y la de la
+                 semana pasada baja a «Temas anteriores». -->
+            <div class="hs-grid hs-grid-temas" id="temas-grid">
+
+              <a class="menu-card" id="card-tema1" href="tema1.html">
+                <div class="card-bg-glow card-bg-glow-1"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">👋</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 1</span>
+                    <span class="card-title" lang="es">¡Hola! Me presento</span>
+                    <span class="card-desc">Hilse, sige sit navn, alder og hvor man bor</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
                 </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <span class="card-num">Spil</span>
-                <h2 class="card-title">Bingo en español</h2>
-                <p class="card-desc">Læreren siger ordet, du finder det på dit kort</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
+              </a>
 
-          <button class="menu-card" id="card-ordbog" data-view="ordbog" aria-label="Ordbog">
-            <div class="card-bg-glow card-bg-glow-3"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">📖</span>
+              <a class="menu-card" id="card-tema2" href="tema2.html">
+                <div class="card-bg-glow card-bg-glow-2"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">⏰</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 2</span>
+                    <span class="card-title" lang="es">¿Qué haces? Mi día</span>
+                    <span class="card-desc">Udsagnsord, min dagligdag og klokken</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
                 </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <h2 class="card-title">Ordbog</h2>
-                <p class="card-desc">Spansk–dansk ordbog med køn</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
+              </a>
 
-          <button class="menu-card" id="card-spil" data-view="spil" aria-label="LinguaStrike">
-            <div class="card-bg-glow card-bg-glow-5"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🎮</span>
+              <a class="menu-card" id="card-tema3" href="tema3.html">
+                <div class="card-bg-glow card-bg-glow-3"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🔤</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 3</span>
+                    <span class="card-title" lang="es">¿El o la? Los artículos</span>
+                    <span class="card-desc">Artikler, dyr, tøj og farver — med sangen «Me gustas tú»</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
                 </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <h2 class="card-title">LinguaStrike</h2>
-                <p class="card-desc">Bullet-heaven på spansk</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
+              </a>
 
-          <button class="menu-card" id="card-pasarela" data-href="pasarela.html" aria-label="Pasarela Española">
-            <div class="card-bg-glow card-bg-glow-2"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">👗</span>
+              <a class="menu-card" id="card-tema4" href="tema4.html">
+                <div class="card-bg-glow card-bg-glow-4"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🗣️</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 4</span>
+                    <span class="card-title" lang="es">Los verbos en -AR</span>
+                    <span class="card-desc">Seks udsagnsord, tre endelser — byg dine egne sætninger</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
                 </div>
-                <div class="card-arrow">→</div>
-              </div>
-              <div class="card-bottom">
-                <h2 class="card-title">Pasarela Española</h2>
-                <p class="card-desc">Klæd modellen på efter temaet</p>
-              </div>
-              <div class="card-shine"></div>
-            </div>
-          </button>
+              </a>
 
-          <button class="menu-card" id="card-quien-es" data-href="quien-es.html" aria-label="¿Quién es?">
-            <div class="card-bg-glow card-bg-glow-3"></div>
-            <div class="card-inner">
-              <div class="card-top">
-                <div class="card-icon-wrap">
-                  <span class="card-icon">🕵️</span>
+              <a class="menu-card" id="card-tema5" href="tema5.html">
+                <div class="card-bg-glow card-bg-glow-5"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🍕</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 5</span>
+                    <span class="card-title" lang="es">Los verbos en -ER</span>
+                    <span class="card-desc">Samme regel som -ar — byt bare A ud med E</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
                 </div>
-                <div class="card-arrow">→</div>
+              </a>
+
+              <a class="menu-card" id="card-tema6" href="tema6.html">
+                <div class="card-bg-glow card-bg-glow-2"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🙋</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 6</span>
+                    <span class="card-title" lang="es">Repaso + poder y querer</span>
+                    <span class="card-desc">¿Puedo…? ¿Podemos…? — spørg om lov på spansk</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </a>
+
+              <a class="menu-card" id="card-tema7" href="tema7.html">
+                <div class="card-bg-glow card-bg-glow-1"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🎄</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 7</span>
+                    <span class="card-title" lang="es">¿Qué quieres?</span>
+                    <span class="card-desc">Quiero, quieres, quiere — bestil på en café og sig, hvad du ønsker dig til jul</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </a>
+
+              <!-- Próximo tema: todavía no se puede abrir -->
+              <div class="menu-card card-soon" aria-hidden="true">
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🔒</span></div>
+                  <div class="card-body">
+                    <span class="card-num">Tema 8</span>
+                    <span class="card-title"><span lang="es">Próximamente</span> <span class="hs-da">· Snart</span></span>
+                    <span class="card-desc">Kommer næste uge</span>
+                  </div>
+                </div>
               </div>
-              <div class="card-bottom">
-                <span class="card-num">Spil</span>
-                <h2 class="card-title">¿Quién es?</h2>
-                <p class="card-desc">Gæt den kendte person — spørg på spansk</p>
-              </div>
-              <div class="card-shine"></div>
+
             </div>
-          </button>
+          </section>
+
+          <!-- ══════════ 2 · JUEGOS · SPIL ══════════ -->
+          <section class="hs-sec" id="sec-juegos" aria-labelledby="h-juegos">
+            <div class="hs-head">
+              <span class="hs-ico" aria-hidden="true">🎮</span>
+              <div>
+                <h2 class="hs-title" id="h-juegos"><span lang="es">Juegos</span> <span class="hs-da">· Spil</span></h2>
+                <p class="hs-desc"><span lang="es">Aprende jugando</span> · Lær, mens du spiller</p>
+              </div>
+            </div>
+
+            <!-- Cada juego: nombre en español · danés, qué hay que hacer
+                 (en danés) y qué practica (hs-tag, también en los dos idiomas) -->
+            <div class="hs-grid hs-grid-juegos">
+
+              <a class="menu-card" id="card-bingo" href="bingo.html">
+                <div class="card-bg-glow card-bg-glow-1"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🎱</span></div>
+                  <div class="card-body">
+                    <span class="card-title"><span lang="es">Bingo en español</span> <span class="hs-da">· Bingo på spansk</span></span>
+                    <span class="card-desc">Læreren siger ordet — du finder det på dit kort</span>
+                    <span class="hs-tag"><span aria-hidden="true">🎧</span> <b lang="es">Escuchar</b> · Lytte</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </a>
+
+              <a class="menu-card" id="card-quien-es" href="quien-es.html">
+                <div class="card-bg-glow card-bg-glow-3"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🕵️</span></div>
+                  <div class="card-body">
+                    <span class="card-title"><span lang="es">¿Quién es?</span> <span class="hs-da">· Hvem er det?</span></span>
+                    <span class="card-desc">Gæt den kendte person — spørg på spansk</span>
+                    <span class="hs-tag"><span aria-hidden="true">💬</span> <b lang="es">Preguntar</b> · Spørge</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </a>
+
+              <a class="menu-card" id="card-pasarela" href="pasarela.html">
+                <div class="card-bg-glow card-bg-glow-2"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">👗</span></div>
+                  <div class="card-body">
+                    <span class="card-title"><span lang="es">Pasarela Española</span> <span class="hs-da">· Spansk modeshow</span></span>
+                    <span class="card-desc">Klæd dig på efter temaet — og lær, hvad tøjet hedder</span>
+                    <span class="hs-tag"><span aria-hidden="true">👕</span> <b lang="es">La ropa</b> · Tøj</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </a>
+
+              <button class="menu-card" id="card-spil" data-view="spil" aria-label="LinguaStrike">
+                <div class="card-bg-glow card-bg-glow-5"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">🎮</span></div>
+                  <div class="card-body">
+                    <span class="card-title">LinguaStrike</span>
+                    <span class="card-desc">Overlev bølgerne, og svar på spansk for at blive stærkere</span>
+                    <span class="hs-tag"><span aria-hidden="true">🔁</span> <b lang="es">Repaso</b> · Repetition</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </button>
+
+            </div>
+          </section>
+
+          <!-- ══════════ 3 · HERRAMIENTAS · VÆRKTØJER ══════════ -->
+          <section class="hs-sec" id="sec-herramientas" aria-labelledby="h-herramientas">
+            <div class="hs-head">
+              <span class="hs-ico" aria-hidden="true">🧰</span>
+              <div>
+                <h2 class="hs-title" id="h-herramientas"><span lang="es">Herramientas</span> <span class="hs-da">· Værktøjer</span></h2>
+                <p class="hs-desc"><span lang="es">Busca palabras</span> · Slå ord op</p>
+              </div>
+            </div>
+            <div class="hs-grid">
+
+              <button class="menu-card" id="card-ordbog" data-view="ordbog" aria-label="Diccionario · Ordbog">
+                <div class="card-bg-glow card-bg-glow-3"></div>
+                <div class="card-inner">
+                  <div class="card-icon-wrap"><span class="card-icon">📖</span></div>
+                  <div class="card-body">
+                    <span class="card-title"><span lang="es">Diccionario</span> <span class="hs-da">· Ordbog</span></span>
+                    <span class="card-desc">Skriv et ord på spansk eller dansk — se oversættelsen, kønnet og hør udtalen</span>
+                  </div>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                  <div class="card-shine"></div>
+                </div>
+              </button>
+
+            </div>
+          </section>
 
         </nav>
 
-        <!-- Feature badges -->
-        <div class="features-strip">
-          <div class="feature-badge">
-            <div class="fb-icon">🎯</div>
-            <span>Interaktive øvelser</span>
-          </div>
-          <div class="feature-badge">
-            <div class="fb-icon">🔊</div>
-            <span>Udtalehjælp</span>
-          </div>
-          <div class="feature-badge">
-            <div class="fb-icon">🎮</div>
-            <span>Spil på spansk</span>
-          </div>
-          <div class="feature-badge">
-            <div class="fb-icon">🌐</div>
-            <span>ES ↔ DA oversættelse</span>
-          </div>
-        </div>
+        <script>
+          (function () {
+            /* Tema de la semana: la ÚLTIMA tarjeta de #temas-grid sube a
+               #tema-semana en grande, y la de «Snart» se pone debajo.
+               Así, cada semana basta con añadir la tarjeta nueva al final
+               de la lista, como siempre. */
+            var grid = document.getElementById('temas-grid');
+            var box = document.getElementById('tema-semana');
+            if (grid && box) {
+              var temas = grid.querySelectorAll('.menu-card:not(.card-soon)');
+              var hoy = temas[temas.length - 1];
+              if (hoy) {
+                hoy.classList.add('mc-hero');
+                var body = hoy.querySelector('.card-body');
+                if (body) {
+                  var badge = document.createElement('span');
+                  badge.className = 'hs-badge';
+                  badge.innerHTML = '<span class="cb-dot" aria-hidden="true"></span><span><span lang="es">Tema de la semana</span> · Ugens tema</span>';
+                  body.insertBefore(badge, body.firstChild);
+                }
+                var inner = hoy.querySelector('.card-inner');
+                if (inner) {
+                  var cta = document.createElement('span');
+                  cta.className = 'hs-cta';
+                  cta.setAttribute('aria-hidden', 'true');
+                  cta.innerHTML = '<span><span lang="es">¡Vamos!</span> · Kom i gang</span><span>→</span>';
+                  inner.appendChild(cta);
+                }
+                box.appendChild(hoy);
+                var snart = grid.querySelector('.card-soon');
+                if (snart) box.appendChild(snart);
+              }
+            }
+
+            /* Atajos de la cabecera: bajan con suavidad hasta cada sección */
+            var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('.hs-jump a[href^="#"]').forEach(function (a) {
+              a.addEventListener('click', function (e) {
+                var destino = document.getElementById(a.getAttribute('href').slice(1));
+                if (!destino) return;
+                e.preventDefault();
+                destino.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+              });
+            });
+          })();
+        </script>
 
         <!-- Footer -->
         <div class="home-footer">

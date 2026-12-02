@@ -21,7 +21,11 @@ señala esa carpeta, avísale antes de copiar nada.
 ## Cómo está montada la web
 
 - `index.html` — portada + SPA. Las tarjetas con `data-view` abren vistas que pinta
-  `script.js`; las tarjetas con `data-href` saltan a una página propia.
+  `script.js`; las que son `<a href>` (o llevan `data-href`) saltan a una página propia.
+  La portada va en tres secciones — **Temas · Temaer**, **Juegos · Spil** y
+  **Herramientas · Værktøjer** —, con cada nombre en español y en danés
+  (`class="hs-da"`). Sus estilos están en `portada.css`; notas, reglas y pruebas en
+  `tools/portada/README.md`.
 - `script.js` (110 KB) — el motor de la SPA: admin, tablón, Supabase, ordbog.
   Arranca en `DOMContentLoaded` y **da error fuera de `index.html`**, porque espera
   el DOM de la SPA (`#back-btn`, las secciones `view-*`). No lo cargues en páginas
@@ -50,13 +54,16 @@ otra vez su tarjeta en `index.html`.
 
 1. Copia `_plantilla-tema.html` a `temaN.html` (el siguiente número libre) y rellena
    `window.TEMA`.
-2. En `index.html`, copia la tarjeta del tema anterior y cambia `data-href`, número,
-   título y descripción; mueve la tarjeta `card-soon` al número siguiente.
+2. En `index.html`, dentro de `#temas-grid`, copia la última tarjeta de tema, pégala
+   justo debajo y cambia `href`, `id`, número, icono, título (en español) y
+   descripción (en danés). Sube el número de la tarjeta `card-soon`.
 3. Si el tema lleva hoja del alumno, ponla en `hoja:` para que salga el botón de
    descarga.
 
-La regla CSS de la portada ya reparte bien cualquier número de tarjetas: la última
-ocupa toda la fila solo si se queda sola.
+No hay que tocar nada más: un script pequeño en `index.html` (justo después de la
+`<nav>` de la portada) sube la **última** tarjeta de `#temas-grid` a «Tema de la
+semana · Ugens tema», en grande, con la de `card-soon` debajo. Las demás quedan en
+«Temas anteriores», en dos columnas (una en el móvil).
 
 ## Cuidado con esto
 

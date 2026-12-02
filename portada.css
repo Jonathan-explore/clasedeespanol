@@ -1,0 +1,204 @@
+/* ============================================================
+   portada.css — la portada ordenada por secciones:
+     1 · Temas        (el tema de la semana en grande + los anteriores)
+     2 · Juegos
+     3 · Herramientas (la ordbog)
+   Solo la carga index.html, DESPUÉS de style.css / tema.css /
+   forloeb.css. Usa sus variables (--glow, --text, --glass-border…)
+   y vale para el tema claro y el oscuro.
+   ============================================================ */
+
+/* ── Cabecera ─────────────────────────────────────────────── */
+.home-inner{gap:2.6rem}
+.home-header .course-badge{margin-bottom:1.2rem}
+.home-header .main-title{margin-bottom:.6rem}
+.hs-lead{
+  font-size:1rem;font-weight:500;letter-spacing:.01em;
+  color:var(--text);margin-bottom:0;
+}
+.hs-da{color:var(--text-dim);font-weight:400}
+
+/* Atajos: saltan a cada sección */
+.hs-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin-top:1.5rem}
+.hs-jump a{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.55rem 1rem;border-radius:50px;
+  background:var(--fl-surface-2);border:1px solid var(--glass-border);
+  color:var(--text);text-decoration:none;
+  font-size:.82rem;font-weight:600;line-height:1.2;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.hs-jump a:hover,.hs-jump a:focus-visible{
+  border-color:var(--glass-border-hover);transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+[data-theme="light"] .hs-jump a:hover,
+[data-theme="light"] .hs-jump a:focus-visible{box-shadow:0 6px 18px rgba(0,0,0,.07)}
+
+/* ── Secciones ────────────────────────────────────────────── */
+.hs{display:flex;flex-direction:column;gap:3.2rem;width:100%}
+.hs-sec{width:100%;scroll-margin-top:5.5rem}
+
+.hs-head{
+  display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem;
+  animation:fadeInUp .7s ease-out both;
+}
+/* Línea fina que cierra la cabecera por la derecha */
+.hs-head::after{
+  content:'';flex:1;height:1px;margin-left:.3rem;min-width:1.5rem;
+  background:linear-gradient(90deg,var(--glass-border-hover),transparent);
+}
+.hs-ico{
+  flex-shrink:0;width:46px;height:46px;border-radius:15px;
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+  background:var(--fl-surface-2);border:1px solid var(--glass-border);
+}
+.hs-title{
+  font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;
+  line-height:1.15;color:var(--text-strong);
+}
+.hs-title .hs-da{
+  font-family:'Inter','DM Sans',sans-serif;font-size:1rem;font-weight:500;
+  margin-left:.2rem;
+}
+.hs-desc{font-size:.8rem;color:var(--text-dim);margin-top:.2rem}
+
+.hs-sub{
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-dim);margin:1.7rem 0 .8rem;
+}
+
+/* ── Rejillas ─────────────────────────────────────────────── */
+.hs-grid{display:grid;gap:.9rem;width:100%}
+.hs-grid-temas,
+.hs-grid-juegos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hs-grid-juegos{gap:1rem}
+
+/* ── Tarjeta en fila: icono · texto · flecha ──────────────── */
+.hs .menu-card,
+.hs .card-bg-glow,
+.hs .card-shine{border-radius:20px}
+.hs .card-inner{
+  height:100%;min-height:0;   /* misma altura que su vecina de fila */
+  flex-direction:row;align-items:center;gap:1rem;
+  padding:1.05rem 1.15rem;border-radius:20px;
+}
+/* En la lista de temas toda la tarjeta ya invita a pulsar: sin flecha */
+.hs-grid-temas .card-arrow{display:none}
+.hs .card-icon-wrap{flex-shrink:0;width:46px;height:46px;border-radius:14px}
+.hs .card-icon{font-size:1.35rem}
+.hs .card-body{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}
+.hs .card-num{margin-bottom:.15rem;font-size:.62rem}
+.hs .card-title{display:block;font-size:.98rem;line-height:1.3;margin-bottom:.2rem}
+/* El nombre en danés salta de línea entero, nunca a medias */
+.hs .card-title .hs-da{display:inline-block;font-size:.88em;font-weight:400}
+.hs .card-desc{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font-size:.78rem;line-height:1.45;text-wrap:pretty;   /* sin palabra suelta al final */
+}
+.hs .card-arrow{flex-shrink:0}
+.hs .menu-card:hover .card-inner,
+.hs .menu-card:focus-visible .card-inner{transform:translateY(-4px)}
+
+/* ── 1 · El tema de la semana (lo coloca el script de index.html) ── */
+.hs-semana{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+.hs-semana:empty{display:none}
+
+.hs .mc-hero .card-inner{
+  min-height:176px;padding:1.6rem 1.9rem;gap:1.6rem;
+  background:linear-gradient(135deg,rgba(94,234,212,.13),rgba(129,140,248,.10) 55%,rgba(13,17,32,.72));
+  border-color:rgba(94,234,212,.32);
+}
+.hs .mc-hero .card-icon-wrap{
+  width:78px;height:78px;border-radius:22px;
+  background:rgba(94,234,212,.10);border-color:rgba(94,234,212,.28);
+}
+.hs .mc-hero .card-icon{font-size:2.4rem}
+.hs .mc-hero .card-num{font-size:.7rem}
+.hs .mc-hero .card-title{font-family:'Playfair Display',serif;font-size:1.7rem;line-height:1.2;margin-bottom:.35rem}
+.hs .mc-hero .card-desc{font-size:.9rem;-webkit-line-clamp:3;max-width:42rem;text-wrap:balance}
+.hs .mc-hero .card-arrow{display:none}
+
+.hs-badge{
+  display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;white-space:nowrap;
+  margin-bottom:.7rem;padding:.28rem .75rem;border-radius:50px;
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--glow);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.3);
+}
+.hs-cta{
+  flex-shrink:0;position:relative;z-index:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.7rem 1.2rem;border-radius:50px;white-space:nowrap;
+  font-size:.84rem;font-weight:700;color:#07131a;
+  background:linear-gradient(135deg,var(--glow),var(--glow2));
+  box-shadow:0 6px 20px rgba(94,234,212,.22);
+  transition:transform .25s,box-shadow .25s;
+}
+.mc-hero:hover .hs-cta,.mc-hero:focus-visible .hs-cta{transform:translateX(4px)}
+
+/* «Snart»: franja fina bajo el tema de la semana, como hueco por rellenar */
+.hs-semana .card-soon{opacity:.75;filter:none}
+.hs-semana .card-soon .card-inner{
+  padding:.7rem 1.15rem;gap:.9rem;
+  background:transparent;border:1.5px dashed var(--glass-border-hover);box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.hs-semana .card-soon .card-icon-wrap{width:36px;height:36px;border-radius:11px}
+.hs-semana .card-soon .card-icon{font-size:1rem}
+.hs-semana .card-soon .card-body{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.7rem}
+.hs-semana .card-soon .card-num,
+.hs-semana .card-soon .card-title,
+.hs-semana .card-soon .card-desc{margin:0}
+.hs-semana .card-soon .card-title{font-size:.9rem}
+
+/* ── 2 · Juegos ───────────────────────────────────────────── */
+.hs-grid-juegos .card-inner{align-items:flex-start;padding:1.2rem 1.25rem}
+.hs-grid-juegos .card-icon-wrap{width:54px;height:54px;border-radius:16px}
+.hs-grid-juegos .card-icon{font-size:1.6rem}
+.hs-grid-juegos .card-arrow{margin-top:.15rem}
+.hs-tag{
+  display:inline-flex;align-items:center;gap:.3rem;align-self:flex-start;
+  margin-top:.65rem;padding:.22rem .65rem;border-radius:50px;
+  font-size:.68rem;font-weight:500;color:var(--text-dim);
+  background:var(--fl-surface-2);border:1px solid var(--glass-border);
+}
+.hs-tag b{color:var(--text);font-weight:700}
+
+/* ── Tema claro ───────────────────────────────────────────── */
+[data-theme="light"] .hs .mc-hero .card-inner{
+  background:linear-gradient(135deg,rgba(222,241,233,.97),rgba(255,255,255,.93) 62%);
+  border-color:rgba(42,117,96,.28);
+  box-shadow:0 4px 22px rgba(42,117,96,.09),inset 0 1px 0 #fff;
+}
+[data-theme="light"] .hs .mc-hero .card-icon-wrap{background:rgba(42,117,96,.08);border-color:rgba(42,117,96,.2)}
+[data-theme="light"] .hs-badge{background:rgba(42,117,96,.09);border-color:rgba(42,117,96,.24)}
+[data-theme="light"] .hs-cta{color:#fff;background:var(--glow);box-shadow:0 6px 18px rgba(42,117,96,.24)}
+[data-theme="light"] .hs-semana .card-soon .card-inner{
+  background:rgba(255,255,255,.35);border-color:rgba(0,0,0,.14);box-shadow:none;
+}
+[data-theme="light"] .hs-ico{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.07)}
+[data-theme="light"] .hs-tag{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.07)}
+
+/* ── Tamaños ──────────────────────────────────────────────── */
+@media(max-width:640px){
+  .home-inner{gap:2rem}
+  .hs{gap:2.6rem}
+  .hs-sec{scroll-margin-top:4.8rem}
+  .hs-title{font-size:1.4rem}
+  .hs-jump{gap:.45rem}
+  .hs-jump a{padding:.5rem .85rem;font-size:.78rem}
+
+  .hs .mc-hero .card-inner{flex-wrap:wrap;gap:1rem 1.1rem;padding:1.3rem}
+  .hs .mc-hero .card-icon-wrap{width:60px;height:60px;border-radius:18px}
+  .hs .mc-hero .card-icon{font-size:1.9rem}
+  .hs .mc-hero .card-body{flex-basis:calc(100% - 80px)}
+  .hs .mc-hero .card-title{font-size:1.4rem}
+  .hs-cta{width:100%}
+}
+@media(max-width:560px){
+  .hs-grid-temas,.hs-grid-juegos{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .hs-head,.hs-badge .cb-dot{animation:none}
+}
